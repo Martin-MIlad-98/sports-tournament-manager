@@ -1,4 +1,5 @@
 # Sports Tournament Manager
+[![CI](https://github.com/Martin-MIlad-98/sports-tournament-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/Martin-MIlad-98/sports-tournament-manager/actions/workflows/ci.yml)
 
 Agile Software Engineering (SET 312) - Group 2 Team Project
 
