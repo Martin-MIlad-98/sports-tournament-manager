@@ -20,6 +20,7 @@ Team Mavin (Group 2, Team 16)
 | Andrew Sela | Andrew-Sela | Scrum Master |
 | Kirolos Ayman Abdelmalk | kiro-ayman | Developer |
 | Martin Milad | Martin-MIlad-98 | Developer |
+| Omar Magdy | oalsafory-code | Developer |
 
 ## How to install, run and test
 
@@ -97,8 +98,8 @@ Sprint 1 (walking skeleton): US-01 register a team, US-05 generate fixtures, US-
 ## Contributors
 - Martin Milad
 - Nour Romany
-- kirolols ayman
+- kirolos ayman
 - Andrew Sela
 
 ## Links
-- Jira board: (add link after creating Jira)
+- Jira board:[ (add link after creating Jira)](https://andrewsela7.atlassian.net/jira/software/projects/SPORT/boards/1/backlog)
