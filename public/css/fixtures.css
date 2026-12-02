@@ -1,0 +1,17 @@
+/* US-07 fixtures page. Shared styles (.round, .match, .badge) stay in style.css. */
+.no-login { display: inline-block; margin-left: 0.4rem; background: var(--ok-bg); color: var(--ok); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.8rem; font-weight: 600; }
+
+.fixtures-progress:empty { display: none; }
+.fixtures-progress { margin-bottom: 1.25rem; }
+.progress-text { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.35rem; }
+.progress-bar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.progress-bar span { display: block; height: 100%; background: var(--pitch-2); }
+
+.round-title { display: inline-flex; gap: 0.5rem; align-items: center; }
+.round-meta { display: inline-flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; }
+.round-status { font-size: 0.82rem; font-weight: 600; }
+.round-status.played { color: var(--ok); }
+.round-status.in-progress { color: #8a6400; }
+.round-status.upcoming { color: var(--muted); }
+.next-badge { background: var(--accent); color: #2b2100; border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.75rem; font-weight: 700; }
+.round.is-next { border-color: var(--accent); }
