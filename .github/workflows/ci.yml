@@ -6,6 +6,7 @@ on:
     branches: [main]
 
 jobs:
+  # Required check on main. Keep the job id "test" so branch protection keeps working.
   test:
     runs-on: ubuntu-latest
     steps:
@@ -17,5 +18,35 @@ jobs:
       - run: npm ci
       - name: Lint
         run: npm run lint
-      - name: Unit and API tests
-        run: npm test
+      - name: Unit and API tests with coverage gate (80%)
+        run: npm run test:coverage
+      - name: Gherkin scenarios (BDD)
+        run: npm run bdd
+
+  # Builds the Docker image, starts it and checks /health. Not a required check.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t sports-tournament-manager:ci .
+      - name: Start the container
+        run: docker run -d --name stm -p 3000:3000 sports-tournament-manager:ci
+      - name: Wait for /health
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/health; then
+              echo
+              echo "Container is healthy"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Container did not become healthy"
+          docker logs stm
+          exit 1
+      - name: Smoke test the API inside the container
+        run: curl -fsS http://localhost:3000/api/teams
+      - name: Stop the container
+        if: always()
+        run: docker rm -f stm || true
