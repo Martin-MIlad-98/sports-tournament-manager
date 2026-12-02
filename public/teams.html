@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Team Captain - Sports Tournament Manager</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <main>
+      <h1 class="page-title">Team registration</h1>
+      <p class="page-sub">Captains register their team here. Team names must be unique.</p>
+
+      <div class="grid two">
+        <section class="card">
+          <h2>Register a team</h2>
+          <form id="team-form" novalidate>
+            <label for="team-name">Team name</label>
+            <div class="form-row">
+              <div class="grow">
+                <input id="team-name" type="text" placeholder="e.g. Engineering Eagles" autocomplete="off" />
+              </div>
+              <button class="btn" type="submit">Register</button>
+            </div>
+            <div id="team-message" class="message" role="alert"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Registered teams <span class="badge" id="team-count">0</span></h2>
+          <ul id="team-list" class="team-list"></ul>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/js/teams.js"></script>
+  </body>
+</html>
