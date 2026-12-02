@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log*
+.git
+.github
+.vscode
+coverage
+data/db.json
+data/db.json.tmp
+docs
+features
+tests
+lab6
+*.md
+.env
+.env.*
