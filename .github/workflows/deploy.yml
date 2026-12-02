@@ -1,0 +1,56 @@
+name: Deploy
+
+# Runs only when a version tag is pushed, for example:  git tag v0.2.0  then  git push origin v0.2.0
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:coverage
+      - run: npm run bdd
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Trigger the Render deploy hook
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "::error::The secret RENDER_DEPLOY_HOOK_URL is not set (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
+          echo "Render deploy started for ${GITHUB_REF_NAME}"
+      - name: Wait until the live site is healthy
+        env:
+          RENDER_URL: ${{ vars.RENDER_URL }}
+        run: |
+          if [ -z "$RENDER_URL" ]; then
+            echo "RENDER_URL variable not set: skipping the live health check."
+            exit 0
+          fi
+          # Give Render time to build; the free plan can take a few minutes.
+          sleep 60
+          for i in $(seq 1 40); do
+            if curl -fsS "$RENDER_URL/health"; then
+              echo
+              echo "Live site is healthy: $RENDER_URL"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::$RENDER_URL/health did not answer in time."
+          exit 1
