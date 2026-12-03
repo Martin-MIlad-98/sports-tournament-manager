@@ -19,7 +19,9 @@ export function el(tag, props = {}, ...children) {
 const PAGES = [
   { href: '/', label: 'Home' },
   { href: '/teams.html', label: 'Captain' },
+  { href: '/players.html', label: 'Players' },
   { href: '/organiser.html', label: 'Organiser' },
+  { href: '/teams-overview.html', label: 'Teams' },
   { href: '/fixtures.html', label: 'Fixtures' },
   { href: '/standings.html', label: 'Standings' },
 ];
