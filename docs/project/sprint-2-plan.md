@@ -2,7 +2,7 @@
 
 **Dates:** 3 Dec 2026 → 10 Dec 2026 (one week; fill in when the sprint is started in Jira)
 
-**Sprint goal:** Finish team and player registration, harden fixtures and results, add BDD, and deploy with Docker on Render.
+**Sprint goal:** Finish team and player registration, harden fixtures and results, add BDD, and publish a Docker image on every release tag (GHCR), with a temporary live demo on Back4app.
 
 **Capacity / forecast:** 15 points (assumed velocity 15). Sprint 1 delivered all 13 planned points, so the forecast in `forecast.md` still holds.
 
@@ -16,7 +16,7 @@
 | SPORT-15 | US-06 Block invalid fixture generation | 3 | Kiro (Dev) | Martin |
 | SPORT-16 | US-07 View fixtures by round | 2 | Omar (Dev) | Kiro |
 | SPORT-18 | US-09 Validate match results | 2 | Martin (Dev) | Kiro |
-| SPORT-29 | DevOps: BDD runner, coverage gate, Docker + /health, CI docker job, Render deploy | - | Martin | Kiro |
+| SPORT-29 | DevOps: BDD runner, coverage gate, Docker + /health, CI docker job, GHCR release + Back4app demo | - | Martin | Kiro |
 | SPORT-30 | Sprint 2 docs: DORA table, README, plan and stand-ups | - | Andrew | Nour |
 
 ## One owner per file
@@ -36,7 +36,8 @@ Everything in `definition-of-done.md`, plus:
 - At least 5 Gherkin scenarios (planned: about 13 across 6 feature files)
 - Dockerfile with a `/health` endpoint, and a CI job that builds and checks the image
 - Coverage gate in CI
-- Deploy to Render when a `v*` tag is pushed (first release: `v0.2.0`)
+- Release on a `v*` tag: the pipeline builds the Docker image, checks `/health` and publishes it to GitHub Container Registry (GHCR). First release planned: `v0.2.0`.
+  We first planned Render (asks for a credit card), then tried Hugging Face Spaces (our Space was paused by its free quota), so the live site is a temporary demo on Back4app (free, no card, link lasts 60 minutes).
 - DORA metrics table (`dora.md`)
 - README updated (Omar added, new pages, API, Docker)
 
