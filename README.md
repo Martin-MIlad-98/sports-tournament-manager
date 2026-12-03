@@ -14,7 +14,7 @@ Test data only: no real student records.
 ## Team
 Team Mavin (Group 2, Team 16)
 
-| Name | GitHub | Role (Sprints 0-2) |
+| Name | GitHub | Role (all sprints) |
 |------|--------|--------------------|
 | Nour Romany | nourromany05-dev | Product Owner |
 | Andrew Sela | Andrew-Sela | Scrum Master |
@@ -24,7 +24,7 @@ Team Mavin (Group 2, Team 16)
 
 ## How to install, run and test
 
-Requires **Node.js 20 or newer**.
+Requires **Node.js 22 or newer**.
 
 ```bash
 npm install
@@ -38,6 +38,8 @@ Open http://localhost:3000. The first start creates `data/db.json` from `data/se
 | `npm start` | Start the server on port 3000 (PowerShell: `$env:PORT=4000; npm start` to change it) |
 | `npm run dev` | Start with auto-restart on file changes |
 | `npm test` | Run all tests (Node's built-in test runner) |
+| `npm run test:coverage` | Run the tests with the coverage gate (fails below 80%) |
+| `npm run bdd` | Run the Gherkin scenarios in `features/` (Cucumber) |
 | `npm run lint` | Run ESLint |
 | `npm run seed` | Reset `data/db.json` to the seed data |
 
@@ -47,8 +49,10 @@ Open http://localhost:3000. The first start creates `data/db.json` from `data/se
 |---|---|---|
 | `/` | everyone | Overview and quick stats |
 | `/teams.html` | Team Captain | Register a team |
+| `/players.html` | Team Captain | Add, edit or remove players |
+| `/teams-overview.html` | Organiser | Check all teams and their players |
 | `/organiser.html` | Organiser | Generate fixtures, enter results |
-| `/fixtures.html` | Spectator | Fixtures grouped by round |
+| `/fixtures.html` | Spectator | Fixtures grouped by round, with progress per round |
 | `/standings.html` | Spectator | Live standings table |
 
 ## API
@@ -57,10 +61,17 @@ Open http://localhost:3000. The first start creates `data/db.json` from `data/se
 |---|---|---|
 | GET | `/api/teams` | US-01 |
 | POST | `/api/teams` `{ name }` | US-01 |
+| GET | `/api/teams/:id` | US-04 |
+| GET | `/api/teams/:teamId/players` | US-02 |
+| POST | `/api/teams/:teamId/players` `{ name, shirtNumber }` | US-02 |
+| PUT | `/api/players/:id` `{ name, shirtNumber }` | US-03 |
+| DELETE | `/api/players/:id` | US-03 |
 | GET | `/api/fixtures` | US-05 |
-| POST | `/api/fixtures/generate` | US-05 |
-| PUT | `/api/matches/:id/result` `{ homeGoals, awayGoals }` | US-08 |
+| POST | `/api/fixtures/generate` `{ confirm }` | US-05, US-06 |
+| GET | `/api/fixtures/rounds` | US-07 |
+| PUT | `/api/matches/:id/result` `{ homeGoals, awayGoals }` | US-08, US-09 |
 | GET | `/api/standings` | US-11 |
+| GET | `/health` | Docker / Render health check |
 
 Errors are JSON: `{ "error": "message" }` with status 400 (invalid input), 404 (not found) or 409 (conflict).
 
@@ -73,7 +84,7 @@ src/routes/    one file per story; loaded automatically by src/app.js
 src/store/     the JSON file store (queued, atomic writes)
 public/        the frontend (HTML, CSS, JS modules)
 tests/         unit tests + API test (node:test)
-features/      Gherkin scenarios + steps (Sprint 2)
+features/      Gherkin scenarios + Cucumber step definitions
 docs/project/  vision, Definition of Done, sprint plans, reviews, retros and feedback
 data/seed.json test data; data/db.json is created locally and is git-ignored
 ```
@@ -91,15 +102,29 @@ data/seed.json test data; data/db.json is created locally and is git-ignored
 - Never commit directly to `main`; open a pull request and get one review
 - Merge pull requests with "Create a merge commit" so the small commits stay in the history
 
+## Run with Docker
+
+```bash
+docker build -t sports-tournament-manager .
+docker run --rm -p 3000:3000 sports-tournament-manager
+```
+
+Deploys go to Render when a version tag (`v*`) is pushed. See [docs/project/deploy.md](docs/project/deploy.md).
+
 ## Sprint status
 
-Sprint 1 (walking skeleton): US-01 register a team, US-05 generate fixtures, US-08 enter a result, US-11 standings table.
+- Sprint 1 (walking skeleton): US-01 register a team, US-05 generate fixtures, US-08 enter a result, US-11 standings table. **Done.**
+- Sprint 2: US-02 add players, US-03 edit or remove a player, US-04 view registered teams, US-06 block invalid fixture generation,
+  US-07 fixtures by round, US-09 validate results, plus Gherkin scenarios, coverage gate, Docker and deploy.
+  Plan: [docs/project/sprint-2-plan.md](docs/project/sprint-2-plan.md) · DORA metrics: [docs/project/dora.md](docs/project/dora.md)
 
 ## Contributors
 - Martin Milad
 - Nour Romany
 - kirolos ayman
 - Andrew Sela
+- Omar Magdy
 
 ## Links
-- Jira board:[ (add link after creating Jira)](https://andrewsela7.atlassian.net/jira/software/projects/SPORT/boards/1/backlog)
+- [Jira board (SPORT)](https://andrewsela7.atlassian.net/jira/software/projects/SPORT/boards/1/backlog)
+- [Deploy guide](docs/project/deploy.md)
