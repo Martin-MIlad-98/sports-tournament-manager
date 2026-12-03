@@ -1,4 +1,5 @@
-// US-05 Generate round-robin fixtures (the read side also serves the fixtures pages)
+// US-05 Generate round-robin fixtures + US-06 Block invalid fixture generation
+// (the read side also serves the fixtures pages)
 import { generateAndSaveFixtures } from '../repo/matchesRepo.js';
 import { groupByRound } from '../logic/fixtures.js';
 
@@ -20,11 +21,16 @@ export default function registerFixtureRoutes(app, { store }) {
       })),
     }));
 
-    res.json({ generated: db.matches.length > 0, rounds });
+    res.json({
+      generated: db.matches.length > 0,
+      hasResults: db.matches.some((m) => m.status === 'played'),
+      rounds,
+    });
   });
 
-  app.post('/api/fixtures/generate', async (_req, res) => {
-    const matches = await generateAndSaveFixtures(store);
-    res.status(201).json({ matchCount: matches.length });
+  // Body (optional): { "confirm": true } to replace fixtures that have no results yet.
+  app.post('/api/fixtures/generate', async (req, res) => {
+    const { matches, replaced } = await generateAndSaveFixtures(store, { confirm: req.body?.confirm === true });
+    res.status(201).json({ matchCount: matches.length, replaced });
   });
 }

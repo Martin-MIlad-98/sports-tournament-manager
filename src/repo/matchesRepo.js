@@ -1,5 +1,7 @@
-// Data access for matches / fixtures (US-05). Rules live in src/logic/fixtures.js.
+// Data access for matches / fixtures (US-05, US-06).
+// Rules live in src/logic/fixtures.js (the generator) and src/logic/fixtureRules.js (when generating is allowed).
 import { generateFixtures } from '../logic/fixtures.js';
+import { checkGeneration } from '../logic/fixtureRules.js';
 import { nextId } from '../store/ids.js';
 import { AppError } from '../errors.js';
 
@@ -10,15 +12,17 @@ export async function listMatches(store) {
 
 /**
  * Generates and saves the round-robin fixtures.
- * Sprint 1 rule: if fixtures already exist we refuse (replace/confirm rules come with US-06).
+ * US-06: blocked with fewer than 2 teams; replacing existing fixtures needs { confirm: true }
+ * and is blocked once any result has been entered.
  */
-export async function generateAndSaveFixtures(store) {
+export async function generateAndSaveFixtures(store, { confirm = false } = {}) {
   return store.update((db) => {
-    if (db.teams.length < 2) {
-      throw new AppError(400, 'At least 2 teams are required to generate fixtures.');
+    const check = checkGeneration({ teamCount: db.teams.length, matches: db.matches, confirm });
+    if (!check.ok) {
+      throw new AppError(check.status, check.error);
     }
-    if (db.matches.length > 0) {
-      throw new AppError(409, 'Fixtures have already been generated.');
+    if (check.replace) {
+      db.matches = [];
     }
     const rounds = generateFixtures(db.teams);
     for (const { round, matches } of rounds) {
@@ -34,6 +38,6 @@ export async function generateAndSaveFixtures(store) {
         });
       }
     }
-    return db.matches;
+    return { matches: db.matches, replaced: check.replace };
   });
 }
