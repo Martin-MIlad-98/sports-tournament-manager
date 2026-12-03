@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Players - Sports Tournament Manager</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/players.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <main>
+      <h1 class="page-title">Squad players</h1>
+      <p class="page-sub">Captains add their players here. Each shirt number can be used only once per team.</p>
+
+      <section class="card team-picker">
+        <label for="team-select">Your team</label>
+        <select id="team-select"></select>
+        <div id="page-message" class="message" role="alert"></div>
+      </section>
+
+      <div class="grid two">
+        <section class="card">
+          <h2>Add a player</h2>
+          <form id="player-form" novalidate>
+            <div class="form-row">
+              <div class="grow">
+                <label for="player-name">Player name</label>
+                <input id="player-name" type="text" placeholder="e.g. Test Player D" autocomplete="off" />
+              </div>
+              <div class="shirt-field">
+                <label for="player-shirt">Shirt</label>
+                <input id="player-shirt" type="number" min="1" max="99" step="1" placeholder="7" />
+              </div>
+              <button class="btn" type="submit">Add</button>
+            </div>
+            <div id="player-message" class="message" role="alert"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Squad <span class="badge" id="player-count">0</span></h2>
+          <ul id="player-list" class="player-list"></ul>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/js/players.js"></script>
+  </body>
+</html>
