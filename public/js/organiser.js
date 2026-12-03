@@ -1,4 +1,4 @@
-// US-05 Generate fixtures + US-08 Enter a match result (organiser view)
+// US-05 Generate fixtures + US-06 Block invalid generation + US-08 Enter a match result (organiser view)
 import { api } from './api.js';
 import { el, renderHeader, setMessage, toast, emptyState } from './ui.js';
 
@@ -8,6 +8,8 @@ const generateBtn = document.getElementById('generate-btn');
 const generateMessage = document.getElementById('generate-message');
 const info = document.getElementById('fixtures-info');
 const roundsHost = document.getElementById('rounds');
+
+let fixturesExist = false;
 
 function resultForm(match) {
   const home = el('input', { type: 'number', min: '0', step: '1', 'aria-label': `${match.homeTeam} goals`, placeholder: '0' });
@@ -59,10 +61,16 @@ function matchRow(match) {
 }
 
 async function load() {
-  const { generated, rounds } = await api('/fixtures');
+  const { generated, hasResults, rounds } = await api('/fixtures');
   roundsHost.replaceChildren();
-  generateBtn.disabled = generated;
-  info.textContent = generated ? 'Fixtures are generated. Enter results below.' : 'No fixtures yet.';
+  fixturesExist = generated;
+
+  // US-06: regenerate is allowed until the first result is entered.
+  generateBtn.textContent = generated ? 'Regenerate fixtures' : 'Generate fixtures';
+  generateBtn.disabled = hasResults;
+  if (!generated) info.textContent = 'No fixtures yet.';
+  else if (hasResults) info.textContent = 'Results have been entered, so the fixtures are locked.';
+  else info.textContent = 'Fixtures are generated. You can still regenerate them until the first result is entered.';
 
   if (!generated) {
     roundsHost.append(el('div', { class: 'card' }, emptyState('📋', 'Generate the fixtures to start entering results.')));
@@ -79,7 +87,7 @@ async function load() {
           `Round ${round.round}`,
           round.resting.length ? el('span', { class: 'rest' }, `Rests: ${round.resting.join(', ')}`) : null,
         ),
-        round.matches.map(matchRow),
+        round.matches.flatMap(matchRow),
       ),
     );
   }
@@ -87,9 +95,16 @@ async function load() {
 
 generateBtn.addEventListener('click', async () => {
   setMessage(generateMessage, '');
+  // US-06: replacing existing fixtures needs an explicit confirmation.
+  if (fixturesExist && !window.confirm('Fixtures already exist. Replace them with a new schedule?')) {
+    return;
+  }
   try {
-    const { matchCount } = await api('/fixtures/generate', { method: 'POST' });
-    toast(`${matchCount} matches generated`);
+    const { matchCount, replaced } = await api('/fixtures/generate', {
+      method: 'POST',
+      body: { confirm: fixturesExist },
+    });
+    toast(replaced ? `Fixtures replaced: ${matchCount} matches` : `${matchCount} matches generated`);
     await load();
   } catch (error) {
     setMessage(generateMessage, error.message, 'error');
