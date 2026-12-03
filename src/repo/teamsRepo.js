@@ -1,4 +1,4 @@
-// Data access for teams (US-01). Rules live in src/logic/teams.js.
+// Data access for teams (US-01, US-04). Rules live in src/logic/teams.js.
 import { validateNewTeam } from '../logic/teams.js';
 import { nextId } from '../store/ids.js';
 import { AppError } from '../errors.js';
@@ -10,6 +10,20 @@ export async function listTeams(store) {
     ...team,
     playerCount: db.players.filter((p) => p.teamId === team.id).length,
   }));
+}
+
+/** US-04: one team with its players, ordered by shirt number. Throws AppError(404) if it does not exist. */
+export async function getTeamDetails(store, teamId) {
+  const db = await store.read();
+  const team = db.teams.find((t) => t.id === teamId);
+  if (!team) {
+    throw new AppError(404, 'Team not found.');
+  }
+  const players = db.players
+    .filter((p) => p.teamId === teamId)
+    .sort((a, b) => a.shirtNumber - b.shirtNumber)
+    .map(({ id, name, shirtNumber }) => ({ id, name, shirtNumber }));
+  return { ...team, playerCount: players.length, players };
 }
 
 /** Validates and saves a new team. Throws AppError(400/409) with a clear message. */
