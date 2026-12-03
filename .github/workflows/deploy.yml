@@ -1,7 +1,8 @@
 name: Deploy
 
 # Runs only when a version tag is pushed, for example:  git tag v0.2.0  then  git push origin v0.2.0
-# Deploys the Docker app to a free Hugging Face Space (no credit card needed).
+# Publishes the Docker image to GitHub Container Registry (GHCR). Free, no credit card, no extra secrets:
+# it uses the GITHUB_TOKEN that GitHub gives every run.
 on:
   push:
     tags: ['v*']
@@ -20,76 +21,64 @@ jobs:
       - run: npm run test:coverage
       - run: npm run bdd
 
-  deploy:
+  publish:
     needs: test
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      contents: read
+      packages: write
+    env:
+      TAG: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check the settings
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_SPACE: ${{ vars.HF_SPACE }}
-        run: |
-          if [ -z "$HF_TOKEN" ]; then echo "::error::Secret HF_TOKEN is not set (Settings > Secrets and variables > Actions > Secrets)."; exit 1; fi
-          if [ -z "$HF_SPACE" ]; then echo "::error::Variable HF_SPACE is not set, e.g. martin-milad/sports-tournament-manager (Variables tab)."; exit 1; fi
+      # GHCR only accepts lowercase names, and our GitHub user name has capital letters.
+      - name: Work out the image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
-      # The Space gets only what the Docker image needs (no docs, tests or images),
-      # plus a README with the settings Hugging Face reads (Docker, port 3000).
-      - name: Build the Space folder
+      - name: Build the image
         run: |
-          mkdir -p space/data
-          cp -r Dockerfile .dockerignore package.json package-lock.json src public scripts space/
-          cp data/seed.json space/data/seed.json
-          cat > space/README.md <<'MD'
-          ---
-          title: Sports Tournament Manager
-          emoji: ⚽
-          colorFrom: green
-          colorTo: yellow
-          sdk: docker
-          app_port: 3000
-          pinned: false
-          ---
+          docker build \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.version=${TAG}" \
+            -t "${IMAGE}:${TAG}" -t "${IMAGE}:latest" .
 
-          Team Mavin - Sports Tournament Manager (SET 312). Source code:
-          https://github.com/Martin-MIlad-98/sports-tournament-manager
-          MD
-          sed -i 's/^          //' space/README.md
-
-      - name: Push to the Hugging Face Space
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_SPACE: ${{ vars.HF_SPACE }}
+      # Never publish an image that does not start: run it and call /health first.
+      - name: Smoke test /health
         run: |
-          cd space
-          git init -q --initial-branch=main
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add -A
-          git commit -qm "Deploy ${GITHUB_REF_NAME} (${GITHUB_SHA::7})"
-          owner="${HF_SPACE%%/*}"
-          git push --force "https://${owner}:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" main
-          echo "Pushed ${GITHUB_REF_NAME} to https://huggingface.co/spaces/${HF_SPACE}"
-
-      - name: Wait until the live site is healthy
-        env:
-          HF_SPACE_URL: ${{ vars.HF_SPACE_URL }}
-        run: |
-          if [ -z "$HF_SPACE_URL" ]; then
-            echo "HF_SPACE_URL variable not set: skipping the live health check."
-            exit 0
-          fi
-          # Hugging Face rebuilds the image after each push; this usually takes 2-5 minutes.
-          sleep 90
-          for i in $(seq 1 40); do
-            if curl -fsS "$HF_SPACE_URL/health"; then
-              echo
-              echo "Live site is healthy: $HF_SPACE_URL"
-              exit 0
-            fi
-            sleep 15
+          docker run -d --name app -p 3000:3000 "${IMAGE}:${TAG}"
+          ok=0
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:3000/health; then ok=1; echo; break; fi
+            sleep 2
           done
-          echo "::error::$HF_SPACE_URL/health did not answer in time. Check the Space's Logs tab."
-          exit 1
+          if [ "$ok" != "1" ]; then
+            echo "::error::/health did not answer. Container logs:"
+            docker logs app
+            exit 1
+          fi
+          docker rm -f app
+
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Push the image
+        run: |
+          docker push "${IMAGE}:${TAG}"
+          docker push "${IMAGE}:latest"
+
+      - name: Summary
+        run: |
+          {
+            echo "### Released ${TAG}"
+            echo
+            echo "Image: \`${IMAGE}:${TAG}\` (also \`latest\`)"
+            echo
+            echo "Run it anywhere with Docker:"
+            echo
+            echo '```'
+            echo "docker run --rm -p 3000:3000 ${IMAGE}:${TAG}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

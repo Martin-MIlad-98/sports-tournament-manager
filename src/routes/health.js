@@ -1,4 +1,4 @@
-// Health check for Docker, CI and the Hugging Face Space: GET /health -> 200 { status: "ok" } when the app and its data file work.
+// Health check for Docker, CI and the hosts (Back4app): GET /health -> 200 { status: "ok" } when the app and its data file work.
 export default function registerHealthRoutes(app, { store }) {
   app.get('/health', async (_req, res) => {
     try {
