@@ -1,6 +1,7 @@
 name: Deploy
 
 # Runs only when a version tag is pushed, for example:  git tag v0.2.0  then  git push origin v0.2.0
+# Deploys the Docker app to a free Hugging Face Space (no credit card needed).
 on:
   push:
     tags: ['v*']
@@ -24,33 +25,71 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - name: Trigger the Render deploy hook
+      - uses: actions/checkout@v4
+
+      - name: Check the settings
         env:
-          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
         run: |
-          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
-            echo "::error::The secret RENDER_DEPLOY_HOOK_URL is not set (Settings > Secrets and variables > Actions)."
-            exit 1
-          fi
-          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
-          echo "Render deploy started for ${GITHUB_REF_NAME}"
+          if [ -z "$HF_TOKEN" ]; then echo "::error::Secret HF_TOKEN is not set (Settings > Secrets and variables > Actions > Secrets)."; exit 1; fi
+          if [ -z "$HF_SPACE" ]; then echo "::error::Variable HF_SPACE is not set, e.g. martin-milad/sports-tournament-manager (Variables tab)."; exit 1; fi
+
+      # The Space gets only what the Docker image needs (no docs, tests or images),
+      # plus a README with the settings Hugging Face reads (Docker, port 3000).
+      - name: Build the Space folder
+        run: |
+          mkdir -p space/data
+          cp -r Dockerfile .dockerignore package.json package-lock.json src public scripts space/
+          cp data/seed.json space/data/seed.json
+          cat > space/README.md <<'MD'
+          ---
+          title: Sports Tournament Manager
+          emoji: ⚽
+          colorFrom: green
+          colorTo: yellow
+          sdk: docker
+          app_port: 3000
+          pinned: false
+          ---
+
+          Team Mavin - Sports Tournament Manager (SET 312). Source code:
+          https://github.com/Martin-MIlad-98/sports-tournament-manager
+          MD
+          sed -i 's/^          //' space/README.md
+
+      - name: Push to the Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          cd space
+          git init -q --initial-branch=main
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Deploy ${GITHUB_REF_NAME} (${GITHUB_SHA::7})"
+          owner="${HF_SPACE%%/*}"
+          git push --force "https://${owner}:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" main
+          echo "Pushed ${GITHUB_REF_NAME} to https://huggingface.co/spaces/${HF_SPACE}"
+
       - name: Wait until the live site is healthy
         env:
-          RENDER_URL: ${{ vars.RENDER_URL }}
+          HF_SPACE_URL: ${{ vars.HF_SPACE_URL }}
         run: |
-          if [ -z "$RENDER_URL" ]; then
-            echo "RENDER_URL variable not set: skipping the live health check."
+          if [ -z "$HF_SPACE_URL" ]; then
+            echo "HF_SPACE_URL variable not set: skipping the live health check."
             exit 0
           fi
-          # Give Render time to build; the free plan can take a few minutes.
-          sleep 60
+          # Hugging Face rebuilds the image after each push; this usually takes 2-5 minutes.
+          sleep 90
           for i in $(seq 1 40); do
-            if curl -fsS "$RENDER_URL/health"; then
+            if curl -fsS "$HF_SPACE_URL/health"; then
               echo
-              echo "Live site is healthy: $RENDER_URL"
+              echo "Live site is healthy: $HF_SPACE_URL"
               exit 0
             fi
             sleep 15
           done
-          echo "::error::$RENDER_URL/health did not answer in time."
+          echo "::error::$HF_SPACE_URL/health did not answer in time. Check the Space's Logs tab."
           exit 1
