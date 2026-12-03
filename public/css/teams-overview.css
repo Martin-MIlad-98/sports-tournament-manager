@@ -1,0 +1,21 @@
+/* US-04 teams overview page. Shared styles stay in style.css. */
+.overview-summary { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.stat-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem 1.1rem; min-width: 140px; box-shadow: var(--shadow); }
+.stat-box strong { display: block; font-size: 1.4rem; line-height: 1.2; }
+.stat-box span { font-size: 0.82rem; color: var(--muted); }
+.stat-box.ready strong { color: var(--ok); }
+.stat-box.not-ready strong { color: var(--err); }
+
+.overview-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.team-open {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+  padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  font: inherit; color: inherit; cursor: pointer; text-align: left;
+}
+.team-open:hover { border-color: var(--pitch-2); }
+.team-open.selected { border-color: var(--pitch); background: #eef3ef; }
+
+.players-table { width: 100%; border-collapse: collapse; }
+.players-table th, .players-table td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--line); }
+.players-table th { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.shirt-cell { font-weight: 800; color: var(--pitch); width: 4rem; }

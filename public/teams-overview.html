@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teams overview - Sports Tournament Manager</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/teams-overview.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <main>
+      <h1 class="page-title">Registered teams</h1>
+      <p class="page-sub">Organisers check here that every team and squad is ready before generating fixtures.</p>
+      <div id="message" class="message" role="alert"></div>
+
+      <div class="overview-summary" id="summary"></div>
+
+      <div class="grid two">
+        <section class="card">
+          <h2>Teams <span class="badge" id="team-count">0</span></h2>
+          <ul id="team-list" class="overview-list"></ul>
+        </section>
+
+        <section class="card" id="details">
+          <h2 id="details-title">Team players</h2>
+          <div id="details-body"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/js/teams-overview.js"></script>
+  </body>
+</html>
