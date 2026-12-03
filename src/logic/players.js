@@ -1,8 +1,9 @@
-// US-02 Add players to a team - pure rules, no I/O.
+// US-02 Add players to a team + US-03 Edit or remove a player - pure rules, no I/O.
 
 export const MAX_PLAYER_NAME_LENGTH = 40;
 export const MIN_SHIRT_NUMBER = 1;
 export const MAX_SHIRT_NUMBER = 99;
+export const SQUAD_LOCKED_MESSAGE = 'Squads are locked because the fixtures have been generated.';
 
 /** Trim and collapse repeated spaces. Non-strings become an empty string. */
 export function normalizePlayerName(name) {
@@ -19,10 +20,11 @@ export function parseShirtNumber(value) {
 }
 
 /**
- * Checks a new player against the players already in the same team.
+ * Checks a player's name and shirt number against the other players in the same team.
+ * `ignoreId` is the player being edited, so it does not clash with its own shirt number.
  * Returns { ok: true, name, shirtNumber } or { ok: false, code, error }.
  */
-export function validateNewPlayer(input, teamPlayers) {
+export function validatePlayer(input, teamPlayers, { ignoreId = null } = {}) {
   const name = normalizePlayerName(input?.name);
   if (name === '') {
     return { ok: false, code: 'EMPTY_NAME', error: 'Player name cannot be empty.' };
@@ -42,7 +44,7 @@ export function validateNewPlayer(input, teamPlayers) {
       error: `Shirt number must be a whole number from ${MIN_SHIRT_NUMBER} to ${MAX_SHIRT_NUMBER}.`,
     };
   }
-  if (teamPlayers.some((p) => p.shirtNumber === shirtNumber)) {
+  if (teamPlayers.some((p) => p.id !== ignoreId && p.shirtNumber === shirtNumber)) {
     return {
       ok: false,
       code: 'DUPLICATE_SHIRT',
@@ -50,4 +52,14 @@ export function validateNewPlayer(input, teamPlayers) {
     };
   }
   return { ok: true, name, shirtNumber };
+}
+
+/** US-02: a brand-new player. */
+export function validateNewPlayer(input, teamPlayers) {
+  return validatePlayer(input, teamPlayers);
+}
+
+/** US-03: squads can be changed only while no fixtures exist. Returns null or the reason. */
+export function squadLockReason(matches) {
+  return matches.length > 0 ? SQUAD_LOCKED_MESSAGE : null;
 }
