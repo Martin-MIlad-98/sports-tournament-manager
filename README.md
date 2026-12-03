@@ -71,7 +71,7 @@ Open http://localhost:3000. The first start creates `data/db.json` from `data/se
 | GET | `/api/fixtures/rounds` | US-07 |
 | PUT | `/api/matches/:id/result` `{ homeGoals, awayGoals }` | US-08, US-09 |
 | GET | `/api/standings` | US-11 |
-| GET | `/health` | Docker / Render health check |
+| GET | `/health` | Docker / Back4app health check |
 
 Errors are JSON: `{ "error": "message" }` with status 400 (invalid input), 404 (not found) or 409 (conflict).
 
@@ -109,7 +109,7 @@ docker build -t sports-tournament-manager .
 docker run --rm -p 3000:3000 sports-tournament-manager
 ```
 
-Deploys go to Render when a version tag (`v*`) is pushed. See [docs/project/deploy.md](docs/project/deploy.md).
+When a version tag (`v*`) is pushed, GitHub Actions tests the app, builds the Docker image, checks `/health` and publishes the image to GitHub Container Registry (GHCR). A temporary live demo of the same image runs on Back4app (the link lasts 60 minutes). See [docs/project/deploy.md](docs/project/deploy.md).
 
 ## Sprint status
 

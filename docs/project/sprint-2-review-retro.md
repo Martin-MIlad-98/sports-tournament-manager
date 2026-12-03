@@ -5,7 +5,7 @@
 
 ## Sprint review
 
-Sprint goal: Finish team and player registration, harden fixtures and results, add BDD, and deploy with Docker on Render.
+Sprint goal: Finish team and player registration, harden fixtures and results, add BDD, and publish a Docker image on every release tag (GHCR), with a temporary live demo on Back4app.
 
 | Jira key | Item | Points | Demo done by | Accepted by PO? |
 |---|---|---|---|---|
@@ -19,7 +19,8 @@ Sprint goal: Finish team and player registration, harden fixtures and results, a
 | SPORT-30 | Sprint 2 docs | - | Andrew | |
 
 **Velocity:** planned 15 points, completed _ points.
-**Live site:** _URL_ (release `v0.2.0`)
+**Release:** Docker image for `v0.2.0` in GHCR (GitHub repo → Packages).
+**Live demo:** temporary Back4app link (valid 60 minutes). Martin redeploys it shortly before the review.
 
 ## Retrospective
 
