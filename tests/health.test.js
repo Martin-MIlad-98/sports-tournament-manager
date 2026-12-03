@@ -1,4 +1,4 @@
-// SPORT-29 Health check used by Docker, CI and Render
+// SPORT-29 Health check used by Docker, CI and the Hugging Face Space
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, rm, mkdir } from 'node:fs/promises';
