@@ -26,10 +26,11 @@ Sprint goal: Finish team and player registration, harden fixtures and results, a
 
 | What went well | What did not go well | What we will try next sprint |
 |---|---|---|
-| | Free hosting limits (Render asks for a card, Hugging Face quota, 60-minute Back4app link) showed up only when we tried them (Martin, Omar). | Check a host's card and quota rules first (Martin). |
+| A release tag now tests the code, builds the Docker image, checks `/health` and publishes it to GHCR automatically. One owner per file let the PRs merge in any order with no conflicts: 128 tests, 98.67% coverage, 20 Gherkin scenarios (Martin). | Free hosting limits (Render asks for a card, Hugging Face quota, 60-minute Back4app link) showed up only when we tried them (Martin, Omar). | Check a host's card and quota rules first (Martin). |
 | | Critical npm vulnerability (Omar). Martin: it is in a dev-only dependency (`cross-spawn`), not in the Docker image, so it does not block Sprint 2. | Update the dev dependencies (`npm audit fix`) in Sprint 3 and re-run the tests (Martin). |
 | | The Organiser page showed `[object HTMLDivElement]` (Omar). | |
 
 **Action items for Sprint 3:**
-1. Check a host's card and quota rules before choosing it (Martin).
+1. Before picking any tool or host, check its free-plan limits first: card, quota, link expiry (Martin).
 2. SPORT-31: update the dev dependencies (`npm audit fix`) and re-run the tests (Martin).
+3. Redeploy the Back4app demo 20 minutes before every review (Martin).
