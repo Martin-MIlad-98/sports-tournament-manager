@@ -28,7 +28,7 @@ Sprint goal: Finish team and player registration, harden fixtures and results, a
 |---|---|---|
 | A release tag now tests the code, builds the Docker image, checks `/health` and publishes it to GHCR automatically. One owner per file let the PRs merge in any order with no conflicts: 128 tests, 98.67% coverage, 20 Gherkin scenarios (Martin). | Free hosting limits (Render asks for a card, Hugging Face quota, 60-minute Back4app link) showed up only when we tried them (Martin, Omar). | Check a host's card and quota rules first (Martin). |
 | | Critical npm vulnerability (Omar). Martin: it is in a dev-only dependency (`cross-spawn`), not in the Docker image, so it does not block Sprint 2. | Update the dev dependencies (`npm audit fix`) in Sprint 3 and re-run the tests (Martin). |
-| | The Organiser page showed `[object HTMLDivElement]` (Omar). | |
+| | The Organiser page showed `[object HTMLDivElement]` (Omar). Fixed in SPORT-15; Kiro confirmed it works (after the sprint was closed). | |
 
 **Action items for Sprint 3:**
 1. Before picking any tool or host, check its free-plan limits first: card, quota, link expiry (Martin).
