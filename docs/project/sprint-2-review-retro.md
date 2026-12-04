@@ -27,7 +27,7 @@ Sprint goal: Finish team and player registration, harden fixtures and results, a
 | What went well | What did not go well | What we will try next sprint |
 |---|---|---|
 | | Free hosting limits (Render asks for a card, Hugging Face quota, 60-minute Back4app link) showed up only when we tried them (Martin, Omar). | Check a host's card and quota rules first (Martin). |
-| | Critical npm vulnerability, decision pending with Martin (Omar). | |
+| | Critical npm vulnerability (Omar). Martin: it is in a dev-only dependency (`cross-spawn`), not in the Docker image, so it does not block Sprint 2. | Update the dev dependencies (`npm audit fix`) in Sprint 3 and re-run the tests (Martin). |
 | | The Organiser page showed `[object HTMLDivElement]` (Omar). | |
 
 **Action items for Sprint 3:**
