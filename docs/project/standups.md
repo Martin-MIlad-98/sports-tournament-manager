@@ -40,7 +40,9 @@ Each person answers: what I finished, what I do next, what blocks me.
 
 **Kiro**
 
-No individual stand-up was submitted before the sprint was closed.
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 (SPORT-15, received after the sprint was closed) | Completed SPORT-15 (US-06 Block invalid fixture generation): tests and a `checkGeneration()` rule; the API now requires confirmation before replacing fixtures and blocks regeneration after a result is entered; confirmation dialog and disabled regeneration on the Organiser page; fixed the round-list rendering with `flatMap`; added the US-06 Gherkin scenarios. All 118 automated tests passed, ESLint reported no errors; pushed to the feature branch. | Verify the Organiser page rendering fix in the running application; complete the PR review and merge; run the Gherkin scenarios if SPORT-29 is available in `main`. | No major coding blockers. Organiser fix still to be verified and PR process to be completed. |
 
 **Nour**
 
