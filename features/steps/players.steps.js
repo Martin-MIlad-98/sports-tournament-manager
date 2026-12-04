@@ -1,4 +1,4 @@
-// Step definitions for US-02 (Nour). Self-contained: own app, own temporary database.
+// Step definitions for US-02 and US-03 (Nour). Self-contained: own app, own temporary database.
 import { Before, After, Given, When, Then } from '@cucumber/cucumber';
 import assert from 'node:assert/strict';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
@@ -72,4 +72,39 @@ Then('the squad of {string} lists {string}', async function (teamName, entry) {
   const res = await this.players.call('GET', `/api/teams/${this.players.teams.get(teamName)}/players`);
   const shown = res.body.players.map((p) => `#${p.shirtNumber} ${p.name}`);
   assert.ok(shown.includes(entry), `squad is: ${shown.join(', ')}`);
+});
+
+// ---------- US-03 ----------
+
+async function playerIdByName(ctx, name) {
+  const res = await ctx.call('GET', `/api/teams/${ctx.currentTeam}/players`);
+  const player = res.body.players.find((p) => p.name === name);
+  assert.ok(player, `no player named ${name}`);
+  return player.id;
+}
+
+Given('another team {string} is registered', async function (name) {
+  const keep = this.players.currentTeam;
+  await registerTeam(this.players, name);
+  this.players.currentTeam = keep;
+});
+
+Given('the organiser has already generated the fixtures for the squads', async function () {
+  const res = await this.players.call('POST', '/api/fixtures/generate');
+  assert.equal(res.status, 201, res.body.error);
+});
+
+When('the captain changes {string} to {string} with shirt number {int}', async function (oldName, newName, shirt) {
+  const id = await playerIdByName(this.players, oldName);
+  this.players.last = await this.players.call('PUT', `/api/players/${id}`, { name: newName, shirtNumber: shirt });
+});
+
+When('the captain removes {string}', async function (name) {
+  const id = await playerIdByName(this.players, name);
+  this.players.last = await this.players.call('DELETE', `/api/players/${id}`);
+});
+
+Then('the squad of {string} has no players', async function (teamName) {
+  const res = await this.players.call('GET', `/api/teams/${this.players.teams.get(teamName)}/players`);
+  assert.deepEqual(res.body.players, []);
 });

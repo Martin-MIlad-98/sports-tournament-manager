@@ -1,11 +1,18 @@
-// US-02 Add players to a team
+// US-02 Add players to a team + US-03 Edit or remove a player
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createApp } from '../src/app.js';
-import { validateNewPlayer, parseShirtNumber, normalizePlayerName } from '../src/logic/players.js';
+import {
+  validateNewPlayer,
+  validatePlayer,
+  parseShirtNumber,
+  normalizePlayerName,
+  squadLockReason,
+  SQUAD_LOCKED_MESSAGE,
+} from '../src/logic/players.js';
 
 const squad = [{ id: 1, teamId: 1, name: 'Test Player A', shirtNumber: 7 }];
 
@@ -129,5 +136,119 @@ describe('US-02 API', () => {
     await call('POST', '/api/teams/1/players', { name: 'Keeper', shirtNumber: 1 });
     const res = await call('GET', '/api/teams/1/players');
     assert.deepEqual(res.body.players.map((p) => p.shirtNumber), [1, 7]);
+  });
+});
+
+describe('US-03 rules (pure functions)', () => {
+  const team = [
+    { id: 1, teamId: 1, name: 'Test Player A', shirtNumber: 7 },
+    { id: 2, teamId: 1, name: 'Test Player B', shirtNumber: 10 },
+  ];
+
+  test('an edited player may keep its own shirt number', () => {
+    const result = validatePlayer({ name: 'Renamed', shirtNumber: 7 }, team, { ignoreId: 1 });
+    assert.deepEqual(result, { ok: true, name: 'Renamed', shirtNumber: 7 });
+  });
+
+  test("an edited player cannot take a teammate's shirt number", () => {
+    assert.equal(validatePlayer({ name: 'A', shirtNumber: 10 }, team, { ignoreId: 1 }).code, 'DUPLICATE_SHIRT');
+  });
+
+  test('squads are open with no fixtures and locked once fixtures exist', () => {
+    assert.equal(squadLockReason([]), null);
+    assert.equal(squadLockReason([{ id: 1, status: 'scheduled' }]), SQUAD_LOCKED_MESSAGE);
+  });
+});
+
+describe('US-03 API', () => {
+  let server;
+  let baseUrl;
+  let tmpDir;
+  let dataFile;
+
+  const seed = () => ({
+    teams: [
+      { id: 1, name: 'Alpha' },
+      { id: 2, name: 'Bravo' },
+    ],
+    players: [
+      { id: 1, teamId: 1, name: 'Test Player A', shirtNumber: 7 },
+      { id: 2, teamId: 1, name: 'Test Player B', shirtNumber: 10 },
+    ],
+    matches: [],
+  });
+
+  before(async () => {
+    tmpDir = await mkdtemp(path.join(os.tmpdir(), 'stm-players-edit-'));
+    dataFile = path.join(tmpDir, 'db.json');
+    await writeFile(dataFile, JSON.stringify(seed()));
+    const app = await createApp({ dataFile });
+    await new Promise((resolve) => {
+      server = app.listen(0, resolve);
+    });
+    baseUrl = `http://127.0.0.1:${server.address().port}`;
+  });
+
+  after(async () => {
+    await new Promise((resolve) => server.close(resolve));
+    await rm(tmpDir, { recursive: true, force: true });
+  });
+
+  async function call(method, url, body) {
+    const response = await fetch(baseUrl + url, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    return { status: response.status, body: await response.json() };
+  }
+
+  test("changes a player's name and shirt number", async () => {
+    const res = await call('PUT', '/api/players/1', { name: 'Test Player Z', shirtNumber: 9 });
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.body, { id: 1, teamId: 1, name: 'Test Player Z', shirtNumber: 9 });
+  });
+
+  test('changing only the name keeps the shirt number', async () => {
+    const res = await call('PUT', '/api/players/1', { name: 'Only Name' });
+    assert.equal(res.body.shirtNumber, 9);
+  });
+
+  test("taking a teammate's shirt number is rejected with 409", async () => {
+    const res = await call('PUT', '/api/players/1', { shirtNumber: 10 });
+    assert.equal(res.status, 409);
+  });
+
+  test('an invalid edit is rejected with 400', async () => {
+    assert.equal((await call('PUT', '/api/players/1', { name: '  ' })).status, 400);
+  });
+
+  test('removes a player from the team', async () => {
+    const res = await call('DELETE', '/api/players/2');
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.body, { removed: 2 });
+    const list = await call('GET', '/api/teams/1/players');
+    assert.deepEqual(list.body.players.map((p) => p.id), [1]);
+    assert.equal(list.body.locked, false);
+  });
+
+  test('an unknown player returns 404', async () => {
+    assert.equal((await call('PUT', '/api/players/99', { name: 'X' })).status, 404);
+    assert.equal((await call('DELETE', '/api/players/99')).status, 404);
+  });
+
+  test('edits and removals are blocked with 409 once fixtures are generated', async () => {
+    assert.equal((await call('POST', '/api/fixtures/generate')).status, 201);
+
+    let res = await call('PUT', '/api/players/1', { name: 'Too Late' });
+    assert.equal(res.status, 409);
+    assert.equal(res.body.error, SQUAD_LOCKED_MESSAGE);
+
+    res = await call('DELETE', '/api/players/1');
+    assert.equal(res.status, 409);
+
+    const list = await call('GET', '/api/teams/1/players');
+    assert.equal(list.body.locked, true);
+    assert.equal(list.body.players[0].name, 'Only Name');
   });
 });
