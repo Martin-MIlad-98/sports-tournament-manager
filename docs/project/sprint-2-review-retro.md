@@ -1,6 +1,6 @@
 # Sprint 2 review and retrospective
 
-**Date:** _
+**Date:** Review not recorded. Sprint completed in Jira on Fri 4 Dec 2026.
 **Attendees:** Martin, Andrew, Kiro, Nour, Omar (and the TA)
 
 ## Sprint review
@@ -9,16 +9,16 @@ Sprint goal: Finish team and player registration, harden fixtures and results, a
 
 | Jira key | Item | Points | Demo done by | Accepted by PO? |
 |---|---|---|---|---|
-| SPORT-11 | US-02 Add players to a team | 3 | Nour | |
-| SPORT-12 | US-03 Edit or remove a player | 3 | Nour | |
-| SPORT-13 | US-04 View registered teams | 2 | Andrew | |
-| SPORT-15 | US-06 Block invalid fixture generation | 3 | Kiro | |
-| SPORT-16 | US-07 View fixtures by round | 2 | Omar | |
-| SPORT-18 | US-09 Validate match results | 2 | Martin | |
-| SPORT-29 | DevOps (BDD, coverage, Docker, deploy) | - | Martin | |
-| SPORT-30 | Sprint 2 docs | - | Andrew | |
+| SPORT-11 | US-02 Add players to a team | 3 | Nour | Not recorded |
+| SPORT-12 | US-03 Edit or remove a player | 3 | Nour | Not recorded |
+| SPORT-13 | US-04 View registered teams | 2 | Andrew | Not recorded |
+| SPORT-15 | US-06 Block invalid fixture generation | 3 | Kiro | Not recorded |
+| SPORT-16 | US-07 View fixtures by round | 2 | Omar | Not recorded |
+| SPORT-18 | US-09 Validate match results | 2 | Martin | Not recorded |
+| SPORT-29 | DevOps (BDD, coverage, Docker, deploy) | - | Martin | Not recorded |
+| SPORT-30 | Sprint 2 docs | - | Andrew | Not recorded |
 
-**Velocity:** planned 15 points, completed _ points.
+**Velocity:** planned 15 points, completed 15 points (Jira status Done when the sprint was completed; PO acceptance at a review was not recorded).
 **Release:** Docker image for `v0.2.0` in GHCR (GitHub repo → Packages).
 **Live demo:** temporary Back4app link (valid 60 minutes). Martin redeploys it shortly before the review.
 
@@ -31,5 +31,5 @@ Sprint goal: Finish team and player registration, harden fixtures and results, a
 | | The Organiser page showed `[object HTMLDivElement]` (Omar). | |
 
 **Action items for Sprint 3:**
-1.
-2.
+1. Check a host's card and quota rules before choosing it (Martin).
+2. SPORT-31: update the dev dependencies (`npm audit fix`) and re-run the tests (Martin).
