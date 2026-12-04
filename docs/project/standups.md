@@ -40,9 +40,7 @@ Each person answers: what I finished, what I do next, what blocks me.
 
 **Kiro**
 
-| Stand-up | Done | Next | Blockers |
-|---|---|---|---|
-| | | | |
+No individual stand-up was submitted before the sprint was closed.
 
 **Nour**
 
