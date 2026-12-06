@@ -1,0 +1,5 @@
+/* Organiser page. US-10 adds the Edit button and the correction form. Shared styles stay in style.css. */
+.played-actions { display: inline-flex; gap: 0.5rem; align-items: center; }
+.btn.ghost { background: transparent; color: var(--pitch-2); border: 1px solid var(--line); }
+.btn.ghost:hover { background: #eef3ef; }
+.correction-form input { border-color: var(--accent); }

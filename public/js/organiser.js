@@ -1,4 +1,5 @@
-// US-05 Generate fixtures + US-06 Block invalid generation + US-08 Enter a match result (organiser view)
+// US-05 Generate fixtures + US-06 Block invalid generation + US-08 Enter a match result
+// + US-10 Correct a wrong result (organiser view)
 import { api } from './api.js';
 import { el, renderHeader, setMessage, toast, emptyState } from './ui.js';
 
@@ -44,6 +45,59 @@ function resultForm(match) {
   return { form, error };
 }
 
+// US-10: a played match can be corrected. The form starts with the saved score.
+function correctionForm(match, onCancel) {
+  const home = el('input', { type: 'number', min: '0', step: '1', 'aria-label': `${match.homeTeam} goals (corrected)`, value: String(match.homeGoals) });
+  const away = el('input', { type: 'number', min: '0', step: '1', 'aria-label': `${match.awayTeam} goals (corrected)`, value: String(match.awayGoals) });
+  const error = el('div', { class: 'message match-error', role: 'alert' });
+
+  const form = el(
+    'form',
+    {
+      class: 'result-form correction-form',
+      novalidate: true,
+      onSubmit: async (event) => {
+        event.preventDefault();
+        setMessage(error, '');
+        try {
+          await api(`/matches/${match.id}/correction`, {
+            method: 'PUT',
+            body: { homeGoals: home.value, awayGoals: away.value },
+          });
+          toast('Result corrected. The standings are updated.');
+          await load();
+        } catch (e) {
+          setMessage(error, e.message, 'error');
+        }
+      },
+    },
+    home,
+    el('span', {}, '–'),
+    away,
+    el('button', { class: 'btn small', type: 'submit' }, 'Save'),
+    el('button', { class: 'btn small ghost', type: 'button', onClick: onCancel }, 'Cancel'),
+  );
+  return { form, error };
+}
+
+function playedActions(match, row) {
+  const editBtn = el('button', { class: 'btn small ghost edit-btn', type: 'button', 'aria-label': `Correct ${match.homeTeam} v ${match.awayTeam}` }, 'Edit');
+  const actions = el('div', { class: 'action played-actions' }, el('span', { class: 'badge played' }, 'Played'), editBtn);
+  const errorHost = el('div');
+
+  editBtn.addEventListener('click', () => {
+    const { form, error } = correctionForm(match, () => {
+      row.replaceChild(actions, editing);
+      errorHost.replaceChildren();
+    });
+    const editing = el('div', { class: 'action' }, form);
+    row.replaceChild(editing, actions);
+    errorHost.replaceChildren(error);
+    form.querySelector('input').focus();
+  });
+  return { actions, errorHost };
+}
+
 function matchRow(match) {
   const played = match.status === 'played';
   const middle = played
@@ -52,8 +106,9 @@ function matchRow(match) {
   const row = el('div', { class: 'match' }, el('span', { class: 'home' }, match.homeTeam), middle, el('span', { class: 'away' }, match.awayTeam));
 
   if (played) {
-    row.append(el('span', { class: 'badge played action' }, 'Played'));
-    return [row];
+    const { actions, errorHost } = playedActions(match, row);
+    row.append(actions);
+    return [row, errorHost];
   }
   const { form, error } = resultForm(match);
   row.append(el('div', { class: 'action' }, form));
