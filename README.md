@@ -51,9 +51,9 @@ Open http://localhost:3000. The first start creates `data/db.json` from `data/se
 | `/teams.html` | Team Captain | Register a team |
 | `/players.html` | Team Captain | Add, edit or remove players |
 | `/teams-overview.html` | Organiser | Check all teams and their players |
-| `/organiser.html` | Organiser | Generate fixtures, enter results |
-| `/fixtures.html` | Spectator | Fixtures grouped by round, with progress per round |
-| `/standings.html` | Spectator | Live standings table |
+| `/organiser.html` | Organiser | Generate fixtures, enter results, correct a wrong result |
+| `/fixtures.html` | Spectator | Fixtures grouped by round, with progress per round and an All / Upcoming / Played filter |
+| `/standings.html` | Spectator | Live standings table with every tie-break rule |
 
 ## API
 
@@ -69,8 +69,10 @@ Open http://localhost:3000. The first start creates `data/db.json` from `data/se
 | GET | `/api/fixtures` | US-05 |
 | POST | `/api/fixtures/generate` `{ confirm }` | US-05, US-06 |
 | GET | `/api/fixtures/rounds` | US-07 |
+| GET | `/api/fixtures/view?show=all\|upcoming\|played` | US-15 |
 | PUT | `/api/matches/:id/result` `{ homeGoals, awayGoals }` | US-08, US-09 |
-| GET | `/api/standings` | US-11 |
+| PUT | `/api/matches/:id/correction` `{ homeGoals, awayGoals }` | US-10 |
+| GET | `/api/standings` | US-11 to US-14 |
 | GET | `/health` | Docker / Back4app health check |
 
 Errors are JSON: `{ "error": "message" }` with status 400 (invalid input), 404 (not found) or 409 (conflict).
@@ -93,7 +95,9 @@ data/seed.json test data; data/db.json is created locally and is git-ignored
 
 - Round-robin: every team plays every other team exactly once (N x (N-1) / 2 matches). With an odd number of teams one team rests each round.
 - Win = 3 points, draw = 1, loss = 0.
-- Tie-breaks (goal difference, goals scored, head-to-head) arrive in Sprint 3.
+- Teams with equal points are ranked by goal difference, then goals scored, then the match between them (head-to-head).
+  Teams still level after that share a position (shown as 2=).
+- A played result can be corrected by the organiser; the standings follow the corrected score.
 - Standings are always calculated from the saved match results, never stored.
 
 ## Conventions
@@ -116,7 +120,10 @@ When a version tag (`v*`) is pushed, GitHub Actions tests the app, builds the Do
 - Sprint 1 (walking skeleton): US-01 register a team, US-05 generate fixtures, US-08 enter a result, US-11 standings table. **Done.**
 - Sprint 2: US-02 add players, US-03 edit or remove a player, US-04 view registered teams, US-06 block invalid fixture generation,
   US-07 fixtures by round, US-09 validate results, plus Gherkin scenarios, coverage gate, Docker and deploy.
-  Plan: [docs/project/sprint-2-plan.md](docs/project/sprint-2-plan.md) · DORA metrics: [docs/project/dora.md](docs/project/dora.md)
+  Plan: [docs/project/sprint-2-plan.md](docs/project/sprint-2-plan.md) · DORA metrics: [docs/project/dora.md](docs/project/dora.md) **Done.**
+- Sprint 3 (in progress): US-10 correct a result, US-12 points, US-13 and US-14 tie-breaks, US-15 upcoming / played filter,
+  user feedback from 3 users, release `v0.3.0`.
+  Plan: [docs/project/sprint-3-plan.md](docs/project/sprint-3-plan.md) · Feedback: [docs/project/user-feedback.md](docs/project/user-feedback.md) · AI log: [docs/ai-log.md](docs/ai-log.md)
 
 ## Contributors
 - Martin Milad
