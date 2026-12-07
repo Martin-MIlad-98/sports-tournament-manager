@@ -56,3 +56,55 @@ No individual stand-up was submitted before the sprint was closed.
 | Stand-up | Done | Next | Blockers |
 |---|---|---|---|
 | 1 (SPORT-16) | Set up the laptop (Git, Node, VS Code, repo clone); `npm test` all green and `npm start` run. Built SPORT-16 (US-07 View fixtures by round) in 5 commits, tests first: `tests/rounds.test.js`, `summarizeRounds()` in `src/logic/rounds.js`, `GET /api/fixtures/rounds`, the Fixtures page (x of y played, Next up badge, progress bar, no login needed) and the Gherkin scenarios. Opened PR #25; CI `test` and `docker` passed, Kiro approved, merged into `main`. | Move SPORT-16 to Done in Jira with the PR link; be available for the Sprint 2 review and follow-up fixes. | None for SPORT-16 |
+
+## Sprint 3
+
+Each person answers: what I finished, what I do next, what blocks me.
+
+| Date | Where | Who spoke | Blockers | Action |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
+
+### Updates per person
+
+**Martin**
+
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+**Andrew**
+
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+**Nour**
+
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+**Kiro**
+
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+**Omar**
+
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
