@@ -61,11 +61,13 @@ No individual stand-up was submitted before the sprint was closed.
 
 Each person answers: what I finished, what I do next, what blocks me.
 
+Note: the Sprint 3 updates below are written from the GitHub and Jira records (PRs, reviews, CI runs). Times are Cairo time. They were not sent by the team members themselves, so they list only what the records show.
+
 | Date | Where | Who spoke | Blockers | Action |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
-| | | | | |
+| Sun 6 Dec | GitHub and Jira | Martin, Andrew | None | Sprint 3 started; PR #35 (SPORT-31) merged, PRs for SPORT-22 and SPORT-32 opened |
+| Sun 6 Dec, night | GitHub | Martin, Kiro | None | PR #38 (SPORT-23) and PR #39 (SPORT-19) merged |
+| Mon 7 Dec | GitHub | Andrew, Omar, Nour, Martin | SPORT-21 merged without the standings code | PRs #36, #37, #40, #41 merged; fix #42 merged and `v0.3.0` released at 18:35 |
 
 ### Updates per person
 
@@ -73,38 +75,36 @@ Each person answers: what I finished, what I do next, what blocks me.
 
 | Stand-up | Done | Next | Blockers |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 (Sun 6 Dec) | Merged PR #35 (SPORT-31, npm audit fix) and opened PR #38 (SPORT-23, head-to-head). | Finish SPORT-23 and the Sprint 3 DORA numbers. | None |
+| 2 (Sun 6 Dec, night) | PR #38 (SPORT-23) approved by Kiro and merged; approved PR #39 (SPORT-19). | Review the remaining PRs. | None |
+| 3 (Mon 7 Dec) | Approved PRs #41 and #42, ran the 3 user feedback sessions and released `v0.3.0`. | Sprint 4 planning. | None |
 
 **Andrew**
 
 | Stand-up | Done | Next | Blockers |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 (Sun 6 Dec) | Opened PR #36 (SPORT-22, tie-break by goal difference and goals scored) and PR #37 (Sprint 3 plan, stand-ups, AI log, README). | Get reviews from Nour. | Waiting for review |
+| 2 (Mon 7 Dec, morning) | PR #36 and PR #37 approved by Nour and merged. | Review Omar's PR #40. | None |
+| 3 (Mon 7 Dec, evening) | Approved PR #40, verified the Sprint 3 DORA numbers, added the feedback record and the review and retro on branch `docs/SPORT-32-sprint-3-final`. | Open the final docs PR and close Sprint 3. | Waiting for Nour's acceptance and the Sprint 4 stories |
 
 **Nour**
 
 | Stand-up | Done | Next | Blockers |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 (Sun 6 Dec) | Approved PRs #36 and #37. | US-12 points table (SPORT-21). | None |
+| 2 (Mon 7 Dec, 14:00) | Opened and merged PR #41 (SPORT-21, points table and standings scenarios). | Check the standings on the live app. | The standings code was missing from #41 |
+| 3 (Mon 7 Dec, evening) | Opened PR #42, approved by Martin and merged at 18:31, so the tie-break rules are wired into the standings. | Create the Sprint 4 stories from the user feedback. | None |
 
 **Kiro**
 
 | Stand-up | Done | Next | Blockers |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 (Sun 6 Dec) | Approved PR #35 and PR #38. | Finish US-10 (SPORT-19). | None |
+| 2 (Sun 6 Dec, night) | Opened PR #39 (SPORT-19, correct a wrong result), approved by Martin and merged at 23:42. | Take the Sprint 4 story for the Edit button and confirmation message. | None |
 
 **Omar**
 
 | Stand-up | Done | Next | Blockers |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 (Sun 6 Dec, night) | Opened PR #40 (SPORT-24, US-15 upcoming and past matches). | Get the review. | Waiting for review |
+| 2 (Mon 7 Dec) | PR #40 approved by Andrew and merged at 14:02. | Optional Sprint 4 story: team filter. | None |
