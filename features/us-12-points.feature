@@ -24,4 +24,4 @@ Feature: US-12 Calculate points correctly
     Given the points match "Alpha" v "Bravo" ends 1 - 2
     And the points match "Alpha" v "Charlie" ends 1 - 0
     And the points match "Bravo" v "Charlie" ends 0 - 1
-    Then the points table order is "1 Alpha, 2 Bravo, 3 Charlie"
+    Then the points table order is "1 Bravo, 2 Alpha, 3 Charlie"
