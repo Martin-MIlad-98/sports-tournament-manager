@@ -121,8 +121,7 @@ When a version tag (`v*`) is pushed, GitHub Actions tests the app, builds the Do
 - Sprint 2: US-02 add players, US-03 edit or remove a player, US-04 view registered teams, US-06 block invalid fixture generation,
   US-07 fixtures by round, US-09 validate results, plus Gherkin scenarios, coverage gate, Docker and deploy.
   Plan: [docs/project/sprint-2-plan.md](docs/project/sprint-2-plan.md) · DORA metrics: [docs/project/dora.md](docs/project/dora.md) **Done.**
-- Sprint 3 (in progress): US-10 correct a result, US-12 points, US-13 and US-14 tie-breaks, US-15 upcoming / played filter,
-  user feedback from 3 users, release `v0.3.0`.
+- Sprint 3 (done): US-10 correct a result, US-12 points, US-13 and US-14 tie-breaks, US-15 upcoming / played filter, release `v0.3.0` (7 Dec 2026).
   Plan: [docs/project/sprint-3-plan.md](docs/project/sprint-3-plan.md) · Feedback: [docs/project/user-feedback.md](docs/project/user-feedback.md) · AI log: [docs/ai-log.md](docs/ai-log.md)
 
 ## Contributors

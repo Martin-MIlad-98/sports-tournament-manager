@@ -20,9 +20,11 @@ We need **at least 3 users**. The Product Owner turns at least **2 findings** in
 
 | # | User (first name or role) | Date | Tested by | Device | Easy | Confusing or broken | Missing | Score (1-5) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
+| 1 | Ahmed (classmate) | Mon 7 Dec 2026 | Martin | Laptop | Generating fixtures and entering scores | The Edit option is not very noticeable | A clear confirmation after editing a result (the message exists but disappears too fast) | 5 |
+| 2 | Omar M. (classmate) | Mon 7 Dec 2026 | Martin | Phone | Viewing standings and upcoming fixtures | Entering scores on the phone is hard (finished the organiser task with difficulty) | A mobile-friendly organiser page | 3 |
+| 3 | Mostafa (classmate) | Mon 7 Dec 2026 | Martin | Laptop | Navigation and the fixtures page | Took time to find how to edit an existing result | A filter to find a specific team's matches | 4 |
+
+Average score: 4.0 / 5. As reported by Martin, all 3 users finished the tasks and explained the standings correctly.
 
 ## Findings and the stories they produced
 
@@ -30,5 +32,6 @@ The PO decides which findings become stories. At least 2 must be delivered in Sp
 
 | Finding | From user(s) | Decision (story / not now / not a problem) | Jira key | Sprint | Delivered? |
 |---|---|---|---|---|---|
-| | | | | Sprint 4 | |
-| | | | | Sprint 4 | |
+| Edit button is hard to find, and the "corrected" message is easy to miss | 1, 3 | Story | SPORT-35 (US-19) | Sprint 4 | |
+| Entering scores on the phone is hard | 2 | Story | SPORT-36 (US-20) | Sprint 4 | |
+| Filter the fixtures by team | 3 | Story | SPORT-33 (US-21) | Sprint 4 | |

@@ -5,10 +5,10 @@ The four DORA metrics show how fast and how safely the team delivers. We measure
 
 | Metric | What it means | How we measure it | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 |
 |---|---|---|---|---|---|---|
-| **Deployment frequency** | How often we release to the live site | Number of `v*` tags that ran the **Deploy** workflow successfully in the sprint | 0 (no deploy yet) | 2 successful deploys (`v0.1.2`, `v0.2.0`) | | |
-| **Lead time for changes** | Time from the first commit of a change to it being live | For each PR in the release: first commit time → deploy finished time. Report the median | n/a | Median 13 h 26 min (11 PRs) | | |
-| **Change failure rate** | Share of deploys that broke something | Deploys that needed a fix or rollback ÷ all deploys | n/a | 1 of 3 deploys (about 33%) | | |
-| **Time to restore service** | How long the live site was broken before it was fixed | Time from a failed deploy / red `/health` until the next successful deploy | n/a | 3 h 03 min | | |
+| **Deployment frequency** | How often we release to the live site | Number of `v*` tags that ran the **Deploy** workflow successfully in the sprint | 0 (no deploy yet) | 2 successful deploys (`v0.1.2`, `v0.2.0`) | 1 successful deploy (`v0.3.0`) | |
+| **Lead time for changes** | Time from the first commit of a change to it being live | For each PR in the release: first commit time → deploy finished time. Report the median | n/a | Median 13 h 26 min (11 PRs) | Median 20 h 44 min (8 PRs) | |
+| **Change failure rate** | Share of deploys that broke something | Deploys that needed a fix or rollback ÷ all deploys | n/a | 1 of 3 deploys (about 33%) | 0 of 1 deploys (0%) | |
+| **Time to restore service** | How long the live site was broken before it was fixed | Time from a failed deploy / red `/health` until the next successful deploy | n/a | 3 h 03 min | n/a (no failed deploy) | |
 
 ## Where to find the numbers
 
@@ -48,3 +48,28 @@ The four DORA metrics show how fast and how safely the team delivers. We measure
 | #33 | SPORT-12 US-03 | `v0.2.0` | 13 h 26 min |
 
 \* The commit timestamps of #29 are about 1 minute later than its merge time; the value uses the commit timestamp as recorded.
+
+## Sprint 3 notes
+
+- Release target: Docker image in GHCR. The live demo is still the temporary Back4app link, so it is not used for the numbers.
+- Deploys (Deploy workflow runs):
+
+| Tag | Date | Result | Notes |
+|---|---|---|---|
+| `v0.3.0` | Mon 7 Dec | **Success** | Sprint 3 release, commit `c716c1f` (Deploy run finished 16:35 UTC, 18:35 Cairo, 50 s). |
+
+- Change failure rate: no deploy failed. PR #41 (US-12) was merged without its `standings.js` and tests; this was found by checking `main` before tagging, and PR #42 fixed it before the release, so it did not reach a deploy.
+- Sprint 3 merged pull requests and lead times (first commit → finish of the `v0.3.0` Deploy run):
+
+| PR | Change | Released in | Lead time |
+|---|---|---|---|
+| #35 | SPORT-31 npm audit fix | `v0.3.0` | 23 h 40 min |
+| #36 | SPORT-22 US-13 | `v0.3.0` | 22 h 39 min |
+| #37 | SPORT-32 Sprint 3 docs | `v0.3.0` | 22 h 38 min |
+| #38 | SPORT-23 US-14 | `v0.3.0` | 22 h 20 min |
+| #39 | SPORT-19 US-10 | `v0.3.0` | 19 h 07 min |
+| #40 | SPORT-24 US-15 | `v0.3.0` | 18 h 16 min |
+| #41 | SPORT-21 US-12 | `v0.3.0` | 5 h 27 min |
+| #42 | SPORT-21 fix (wire standings) | `v0.3.0` | 0 h 13 min |
+
+Median of the 8 lead times: (19 h 07 min + 22 h 20 min) ÷ 2 = **20 h 44 min**.
