@@ -1,4 +1,4 @@
-// US-11 View the standings table (spectator view)
+// US-11 View the standings table + US-12 points and tie-breaks (spectator view)
 import { api } from './api.js';
 import { el, renderHeader, setMessage, emptyState } from './ui.js';
 
@@ -14,7 +14,8 @@ function row(r) {
   return el(
     'tr',
     {},
-    el('td', { class: 'pos' }, r.position),
+    // Teams still level after every tie-break share a rank, shown as "2=".
+    el('td', { class: 'pos', title: r.sharedPosition ? 'Shared position' : null }, r.sharedPosition ? `${r.position}=` : r.position),
     el('td', { class: 'team' }, r.name),
     el('td', {}, r.played),
     el('td', {}, r.won),
