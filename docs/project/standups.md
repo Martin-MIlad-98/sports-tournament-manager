@@ -73,11 +73,13 @@ Note: the Sprint 3 updates below are written from the GitHub and Jira records (P
 
 **Martin**
 
+Martin's own stand-up for Mon 7 Dec, as he sent it. The two rows before it come from the GitHub records.
+
 | Stand-up | Done | Next | Blockers |
 |---|---|---|---|
-| 1 (Sun 6 Dec) | Merged PR #35 (SPORT-31, npm audit fix) and opened PR #38 (SPORT-23, head-to-head). | Finish SPORT-23 and the Sprint 3 DORA numbers. | None |
-| 2 (Sun 6 Dec, night) | PR #38 (SPORT-23) approved by Kiro and merged; approved PR #39 (SPORT-19). | Review the remaining PRs. | None |
-| 3 (Mon 7 Dec) | Approved PRs #41 and #42, ran the 3 user feedback sessions and released `v0.3.0`. | Sprint 4 planning. | None |
+| 1 (Sun 6 Dec, from GitHub) | Merged PR #35 (SPORT-31, npm audit fix) and opened PR #38 (SPORT-23, head-to-head). | Finish SPORT-23. | None |
+| 2 (Sun 6 Dec night, from GitHub) | PR #38 approved by Kiro and merged; approved PR #39 (SPORT-19). | Review the remaining PRs. | None |
+| 3 (Mon 7 Dec, from Martin) | SPORT-31 npm audit fix (PR #35) and US-14 head-to-head (PR #38) merged. Reviewed and merged the Sprint 3 PRs. Before tagging, found that US-12 was missing its standings code and tests; Nour fixed it in PR #42. Tagged v0.3.0 (Deploy run green), redeployed Back4app and ran the 3 user feedback sessions. | Sprint 4: move the live demo to Railway (fixed URL), help with the feedback fixes and release v1.0. | None |
 
 **Andrew**
 
