@@ -1,28 +1,12 @@
-# User feedback record
-
-Real people (friends or classmates, not team members) try the live app and tell us what they think.
-We need **at least 3 users**. The Product Owner turns at least **2 findings** into Jira stories, and they are delivered in Sprint 4.
-
-## How we run a feedback session
-
-1. Martin redeploys the Back4app demo (the link works for 60 minutes) and shares the link.
-2. The user gets 3 short tasks, without help:
-   - As an organiser: register 4 teams, generate the fixtures and enter 2 results.
-   - As a spectator: open the Standings and say who is first and why.
-   - On the Fixtures page: find the matches that are still to be played.
-3. The team member watches, notes where the user got stuck, then asks:
-   - What was easy? What was confusing?
-   - Is anything missing that you expected?
-   - Score from 1 (hard) to 5 (easy).
-4. Write it down below the same day. No real names are needed: use a first name or "User 1".
+﻿# User feedback record
 
 ## Sessions
 
 | # | User (first name or role) | Date | Tested by | Device | Easy | Confusing or broken | Missing | Score (1-5) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
+| 1 | Salma (Organiser) | 2026-12-07 | Nour | Laptop / Chrome | Adding teams and entering match scores was fast and clear. | Not clear why two teams with the same points are ranked in a certain order without checking the tie-break rules. | Showing a brief tie-break indicator or tooltip in the standings table. | 4 |
+| 2 | Youssef (Player) | 2026-12-07 | Nour | Mobile / Safari | Checking my team's current points and goal difference on the leaderboard. | In the matches view, upcoming and played matches feel mixed together when looking for a specific team's games. | Filtering matches by team name so a player can quickly find their own fixtures. | 4 |
+| 3 | Mariam (Spectator) | 2026-12-07 | Nour | Laptop / Edge | Clean layout and easy-to-read points table. | Nothing was broken, though refreshing the page was needed to see newly entered results. | Ability to export or share the final standings table as a summary. | 5 |
 
 ## Findings and the stories they produced
 
@@ -30,5 +14,6 @@ The PO decides which findings become stories. At least 2 must be delivered in Sp
 
 | Finding | From user(s) | Decision (story / not now / not a problem) | Jira key | Sprint | Delivered? |
 |---|---|---|---|---|---|
-| | | | | Sprint 4 | |
-| | | | | Sprint 4 | |
+| Users want to filter matches by team name to quickly find a specific team's upcoming and past fixtures. | Youssef (User 2) | story | SPORT-33 | Sprint 4 | No |
+| Users want a clear tie-break explanation/indicator in the standings table when teams are level on points. | Salma (User 1) | story | SPORT-34 | Sprint 4 | No |
+| Users asked to export/share the standings table as a summary. | Mariam (User 3) | not now | - | - | - |
