@@ -32,6 +32,6 @@ The PO decides which findings become stories. At least 2 must be delivered in Sp
 
 | Finding | From user(s) | Decision (story / not now / not a problem) | Jira key | Sprint | Delivered? |
 |---|---|---|---|---|---|
-| Edit button is hard to find, and the "corrected" message is easy to miss | 1, 3 | Story | To be added by Nour | Sprint 4 | |
-| Entering scores on the phone is hard | 2 | Story | To be added by Nour | Sprint 4 | |
-| Filter the fixtures by team | 3 | Story (only if time allows) | To be added by Nour | Sprint 4 | |
+| Edit button is hard to find, and the "corrected" message is easy to miss | 1, 3 | Story | SPORT-35 (US-19) | Sprint 4 | |
+| Entering scores on the phone is hard | 2 | Story | SPORT-36 (US-20) | Sprint 4 | |
+| Filter the fixtures by team | 3 | Story | SPORT-33 (US-21) | Sprint 4 | |
