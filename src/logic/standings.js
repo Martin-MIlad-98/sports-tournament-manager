@@ -1,6 +1,7 @@
-// US-11 View the standings table - pure rules, no I/O.
-// Sprint 1 keeps ordering simple: points, then team name.
-// The full tie-break rules (goal difference, goals scored, head-to-head) arrive in Sprint 3 (US-12 to US-14).
+// US-11 View the standings table + US-12 Calculate points correctly - pure rules, no I/O.
+// Order of the table: points, goal difference, goals scored (US-13, tieBreak.js), then head-to-head (US-14, headToHead.js).
+import { rankOrder, isLevel } from './tieBreak.js';
+import { assignPositions } from './headToHead.js';
 
 export const POINTS = { win: 3, draw: 1, loss: 0 };
 
@@ -37,10 +38,13 @@ function record(row, goalsFor, goalsAgainst) {
 
 /**
  * Builds the table from the saved match results (only matches with status "played" count).
- * @returns rows with played/won/drawn/lost/goalsFor/goalsAgainst/goalDifference/points + position
+ * Nothing is stored: a corrected result (US-10) changes the table the next time it is read.
+ * @returns rows with played/won/drawn/lost/goalsFor/goalsAgainst/goalDifference/points
+ *          + position and sharedPosition (teams still level after every rule share a rank: 1, 2, 2, 4)
  */
 export function calculateStandings(teams, matches) {
   const rows = new Map(teams.map((t) => [t.id, emptyRow(t)]));
+  const counted = [];
 
   for (const match of matches) {
     if (match.status !== 'played') continue;
@@ -49,10 +53,10 @@ export function calculateStandings(teams, matches) {
     if (!home || !away) continue;
     record(home, match.homeGoals, match.awayGoals);
     record(away, match.awayGoals, match.homeGoals);
+    counted.push(match);
   }
 
   const table = [...rows.values()];
   for (const row of table) row.goalDifference = row.goalsFor - row.goalsAgainst;
-  table.sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
-  return table.map((row, index) => ({ position: index + 1, ...row }));
+  return assignPositions(rankOrder(table), counted, isLevel);
 }
