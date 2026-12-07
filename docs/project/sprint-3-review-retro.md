@@ -2,7 +2,7 @@
 
 **Date:** Mon 7 Dec 2026 (written from GitHub and Jira records) · **Attendees:** Martin, Andrew, Kiro, Nour, Omar
 
-Note: the acceptance column and the retro rows below are based on the GitHub and Jira records (merged PRs, green CI, the user sessions). They were not collected in a meeting. Nour's confirmation of acceptance is still to be added.
+Note: the Martin retro rows are his own words. The acceptance column and the other retro rows are based on the GitHub and Jira records (merged PRs, green CI, the user sessions). They were not collected in a meeting. Nour's confirmation of acceptance is still to be added.
 
 ## Sprint review
 
@@ -28,6 +28,8 @@ Sprint goal: Finish the MVP: organisers can correct a wrong result, the standing
 
 | What went well | What did not go well | What we will try next sprint |
 |---|---|---|
+| Martin: the "one owner per file" split worked, 8 PRs merged with no conflicts | Martin: US-12 was missing its standings code and tests before the tag (fixed in #42) | Martin: reviewers check that a PR has all its planned commits before approving |
+| Martin: the tests caught the missing US-12 code before it reached the live site | | Martin: when a test fails, fix the code, not the test |
 | All 5 stories and the dependency fix were merged in 2 days, each with one approval and green CI | PR #41 was merged without `standings.js` and its tests, so #42 had to fix it on release day | Before asking for a review, compare the files in the PR with the story's file list and run `npm test` |
 | `v0.3.0` was released and the Deploy run was green in 50 s | Most PRs waited about 19 to 24 hours from first commit to release (median 20 h 44 min) | Open PRs earlier in the sprint so review and release do not all happen on the last day |
 | 3 real users tested the app (average 4.0 / 5) and gave 3 findings | Individual stand-ups and retro notes were not all collected during the sprint | Everyone sends the stand-up (Done, Next, Blockers) on the day |
@@ -42,7 +44,7 @@ Sprint goal: Finish the MVP: organisers can correct a wrong result, the standing
 | Redeploy the Back4app demo 20 minutes before each review | Martin | Not recorded | Demo was redeployed for the user sessions |
 
 **Action items for Sprint 4** (owner for each):
-1. Check the PR against the story's file list and run `npm test` before requesting a review (every PR author).
+1. Reviewers check that a PR has all its planned commits before approving, and when a test fails we fix the code, not the test (all). Also check the PR against the story's file list and run `npm test` before requesting a review (every PR author).
 2. Deliver at least 2 of the 3 user-feedback findings: Edit button and confirmation message, score entry on the phone, team filter if time allows (Nour creates the stories; Kiro and Omar build them).
 3. Open PRs earlier in the sprint to cut the lead time (everyone).
 4. Send the stand-up on the day (everyone).
