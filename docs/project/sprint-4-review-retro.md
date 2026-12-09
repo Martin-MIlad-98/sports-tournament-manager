@@ -20,7 +20,7 @@ The review was held on the live Railway URL (https://sports-tournament-manager-p
 **Velocity:** planned 6 points, 6 points merged into `main` and accepted (US-19, US-20, US-21 at 2 points each). Velocity over the project (Jira): 13, 15, 16, 6 (Sprint 1 planned 13 points because of setup work; Sprint 4 was a two-day sprint).
 **Feedback findings delivered:** 3 of 3 (US-19, US-20, US-21); see [user-feedback.md](user-feedback.md).
 **Quality on `main`:** lint clean, 226 tests, coverage 99.2%, 54 Gherkin scenarios, `npm audit` 0 vulnerabilities. CI `test` green on every merge, each with one approval.
-**Release:** `v1.0.0` tagged on commit `8426e1f` (merge of PR #52). Deploy run #5 green in 39 s, finished about 18:22 Cairo. Image `ghcr.io/martin-milad-98/sports-tournament-manager:v1.0.0` (also `latest`). See [dora.md](dora.md).
+**Release:** `v1.0.0` tagged on commit `8426e1f` (merge of PR #52). Deploy run 5 green in 39 s, finished about 18:22 Cairo. Image `ghcr.io/martin-milad-98/sports-tournament-manager:v1.0.0` (also `latest`). See [dora.md](dora.md).
 **Live demo:** Railway deploys `main` automatically after CI is green (9 deploys of `main` on Wed 9 Dec, 0 failed); `/health` returned `ok` at 20:30 Cairo.
 
 ## Retrospective
