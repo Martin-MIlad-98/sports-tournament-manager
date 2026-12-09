@@ -61,7 +61,7 @@ No individual stand-up was submitted before the sprint was closed.
 
 Each person answers: what I finished, what I do next, what blocks me.
 
-Note: the Sprint 3 updates below are written from the GitHub and Jira records (PRs, reviews, CI runs). Times are Cairo time. They were not sent by the team members themselves, so they list only what the records show.
+Note: the rows marked "from Martin", "from Kiro", "from Omar" and "from Nour" are the stand-ups each person sent, in their own words. All other Sprint 3 rows are written from the GitHub and Jira records (PRs, reviews, CI runs) and list only what the records show. Times are Cairo time.
 
 | Date | Where | Who spoke | Blockers | Action |
 |---|---|---|---|---|
@@ -96,6 +96,7 @@ Martin's own stand-up for Mon 7 Dec, as he sent it. The two rows before it come 
 | 1 (Sun 6 Dec) | Approved PRs #36 and #37. | US-12 points table (SPORT-21). | None |
 | 2 (Mon 7 Dec, 14:00) | Opened and merged PR #41 (SPORT-21, points table and standings scenarios). | Check the standings on the live app. | The standings code was missing from #41 |
 | 3 (Mon 7 Dec, evening) | Opened PR #42, approved by Martin and merged at 18:31, so the tie-break rules are wired into the standings. | Create the Sprint 4 stories from the user feedback. | None |
+| 4 (from Nour, date not given) | Opened PR #42 on branch `fix/SPORT-21-wire-standings` to wire the tie-break and head-to-head rules into the standings (194 unit tests and 44 BDD scenarios passing). Logged the three user feedback sessions and the Sprint 4 stories in `docs/project/user-feedback.md`, created SPORT-33 and SPORT-34 in Sprint 4 and moved SPORT-32 to Done in Jira. | Finish updating the merged ticket statuses in Jira (including SPORT-22), verify SPORT-18 acceptance, add Given-When-Then acceptance criteria to SPORT-33 and SPORT-34, and follow up on the PR #42 review for the `v0.3.0` release. | Waiting for Martin's review of PR #42 |
 
 **Kiro**
 
@@ -103,6 +104,7 @@ Martin's own stand-up for Mon 7 Dec, as he sent it. The two rows before it come 
 |---|---|---|---|
 | 1 (Sun 6 Dec) | Approved PR #35 and PR #38. | Finish US-10 (SPORT-19). | None |
 | 2 (Sun 6 Dec, night) | Opened PR #39 (SPORT-19, correct a wrong result), approved by Martin and merged at 23:42. | Take the Sprint 4 story for the Edit button and confirmation message. | None |
+| 3 (from Kiro, date not given) | Completed SPORT-19 (US-10 Correct a wrong result): correction logic, API endpoint and the Organiser Edit / Save / Cancel interface, with unit, API and Gherkin tests. All 157 automated tests, all 30 BDD scenarios and lint passed, and all 6 manual browser checks were done. Created PR #39 and assigned Omar as reviewer. | Review Martin's US-14 (SPORT-23) and SPORT-31 (`npm audit fix`); follow up on the review of PR #39. | None technical; waiting for the PR review and approval |
 
 **Omar**
 
@@ -110,3 +112,4 @@ Martin's own stand-up for Mon 7 Dec, as he sent it. The two rows before it come 
 |---|---|---|---|
 | 1 (Sun 6 Dec, night) | Opened PR #40 (SPORT-24, US-15 upcoming and past matches). | Get the review. | Waiting for review |
 | 2 (Mon 7 Dec) | PR #40 approved by Andrew and merged at 14:02. | Optional Sprint 4 story: team filter. | None |
+| 3 (Mon 7 Dec, from Omar) | SPORT-24 (US-15 upcoming / played filter): wrote the tests first, then the filter rule, the `GET /api/fixtures/view` API, the All / Upcoming / Played tabs and the Gherkin. 6 commits; `npm test` (173) and `npm run bdd` (34) pass; branch pushed. | Open the PR for Andrew's review, merge after approval and move SPORT-24 to Done in Jira; then try Kiro's Edit button on the Organiser page (SPORT-19). | None |
