@@ -85,3 +85,22 @@ Then('the corrected match is still the first match of round {int}', async functi
   assert.equal(first.id, 1);
   assert.equal(first.status, 'played');
 });
+
+// US-19: the fixture list shows which match was corrected.
+async function firstMatch(ctx) {
+  const res = await call(ctx, 'GET', '/api/fixtures');
+  return res.body.rounds[0].matches[0];
+}
+
+Then('the fixture list marks the match as corrected', async function () {
+  assert.equal((await firstMatch(this.correction)).corrected, true);
+});
+
+Then('the fixture list does not mark the match as corrected', async function () {
+  assert.equal((await firstMatch(this.correction)).corrected, false);
+});
+
+Then('the fixture list shows the score {int} - {int}', async function (home, away) {
+  const match = await firstMatch(this.correction);
+  assert.deepEqual([match.homeGoals, match.awayGoals], [home, away]);
+});

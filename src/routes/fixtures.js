@@ -1,5 +1,6 @@
 // US-05 Generate round-robin fixtures + US-06 Block invalid fixture generation
 // (the read side also serves the fixtures pages)
+// US-19: each match says if its result was corrected, so the Organiser page can show a "Corrected" label.
 import { generateAndSaveFixtures } from '../repo/matchesRepo.js';
 import { groupByRound } from '../logic/fixtures.js';
 
@@ -18,6 +19,7 @@ export default function registerFixtureRoutes(app, { store }) {
         homeGoals: m.homeGoals,
         awayGoals: m.awayGoals,
         status: m.status,
+        corrected: m.corrected === true,
       })),
     }));
 

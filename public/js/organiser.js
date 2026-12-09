@@ -1,5 +1,5 @@
 // US-05 Generate fixtures + US-06 Block invalid generation + US-08 Enter a match result
-// + US-10 Correct a wrong result (organiser view)
+// + US-10 Correct a wrong result + US-19 Make correcting a result easy to find (organiser view)
 import { api } from './api.js';
 import { el, renderHeader, setMessage, toast, emptyState } from './ui.js';
 
@@ -11,6 +11,10 @@ const info = document.getElementById('fixtures-info');
 const roundsHost = document.getElementById('rounds');
 
 let fixturesExist = false;
+
+// US-19: the confirmation after a correction stays on the page for 8 seconds (users said the toast was too fast).
+const CONFIRM_MS = 8000;
+let lastCorrection = null; // { id, text, until }
 
 function resultForm(match) {
   const home = el('input', { type: 'number', min: '0', step: '1', 'aria-label': `${match.homeTeam} goals`, placeholder: '0' });
@@ -64,7 +68,9 @@ function correctionForm(match, onCancel) {
             method: 'PUT',
             body: { homeGoals: home.value, awayGoals: away.value },
           });
-          toast('Result corrected. The standings are updated.');
+          const text = `Result corrected to ${home.value.trim()} – ${away.value.trim()}. The standings are updated.`;
+          lastCorrection = { id: match.id, text, until: Date.now() + CONFIRM_MS };
+          toast('Result corrected');
           await load();
         } catch (e) {
           setMessage(error, e.message, 'error');
@@ -80,10 +86,29 @@ function correctionForm(match, onCancel) {
   return { form, error };
 }
 
+// US-19: shown under the corrected match until CONFIRM_MS has passed, even if the page reloads its list.
+function correctionConfirmation(match) {
+  if (!lastCorrection || lastCorrection.id !== match.id || Date.now() >= lastCorrection.until) return null;
+  const node = el('div', { class: 'message ok correction-done', role: 'status' }, `✔ ${lastCorrection.text}`);
+  setTimeout(() => node.remove(), lastCorrection.until - Date.now());
+  return node;
+}
+
 function playedActions(match, row) {
-  const editBtn = el('button', { class: 'btn small ghost edit-btn', type: 'button', 'aria-label': `Correct ${match.homeTeam} v ${match.awayTeam}` }, 'Edit');
-  const actions = el('div', { class: 'action played-actions' }, el('span', { class: 'badge played' }, 'Played'), editBtn);
-  const errorHost = el('div');
+  // US-19: a clearly visible "Edit result" button and a "Corrected" label on a corrected match.
+  const editBtn = el(
+    'button',
+    { class: 'btn small edit-btn', type: 'button', 'aria-label': `Edit result of ${match.homeTeam} v ${match.awayTeam}` },
+    '✏️ Edit result',
+  );
+  const actions = el(
+    'div',
+    { class: 'action played-actions' },
+    el('span', { class: 'badge played' }, 'Played'),
+    match.corrected ? el('span', { class: 'badge corrected', title: 'This result was corrected' }, 'Corrected') : null,
+    editBtn,
+  );
+  const errorHost = el('div', { class: 'match-extra' }, correctionConfirmation(match));
 
   editBtn.addEventListener('click', () => {
     const { form, error } = correctionForm(match, () => {
