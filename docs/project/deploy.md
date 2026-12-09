@@ -1,11 +1,57 @@
-# Docker and deploy (SPORT-29)
+# Docker and deploy (SPORT-29, SPORT-37)
 
-Every release is a **Docker image** published to **GitHub Container Registry (GHCR)**. For a live demo we run the same
-image on **Back4app Containers**. Both are free and need no credit card.
+Every release is a **Docker image** published to **GitHub Container Registry (GHCR)**. Since Sprint 4 the live demo runs on
+**Railway** at a fixed URL: **https://sports-tournament-manager-production.up.railway.app/**. Back4app stays as a backup.
+
+| Where | What it is | Updated when |
+|---|---|---|
+| Railway (live demo) | Fixed public URL, built from `main` with our `Dockerfile` | Every merge to `main`, after the CI `test` check is green |
+| GHCR (release) | `ghcr.io/martin-milad-98/sports-tournament-manager:<tag>` | Every `v*` tag (Deploy workflow) |
+| Back4app (backup) | Temporary link, works 60 minutes | Only when someone presses Redeploy |
 
 Why this setup: we first planned Render, but it asks for a card even on the free plan. Hugging Face Spaces worked for
 one deploy, then paused our Space because its free CPU quota ran out (tag `v0.1.1`). Back4app works, but its free plan
-gives a link that lives only 60 minutes. So the release itself goes to GHCR (permanent), and the live site is a temporary demo.
+gives a link that lives only 60 minutes, so in Sprint 3 the live site was only a temporary demo. In Sprint 4 we moved the
+live demo to Railway: no card needed for the trial, a fixed `*.up.railway.app` domain, and automatic deploys from `main`.
+
+## Live demo on Railway (Sprint 4, SPORT-37)
+
+Set up once by Martin in the Railway dashboard (no config file in the repo: Railway's `railway.json` "Config as Code" is
+deprecated, so all settings live in the dashboard):
+
+| Setting | Value |
+|---|---|
+| Source | GitHub repo `Martin-MIlad-98/sports-tournament-manager`, branch `main` |
+| Builder | Dockerfile (Railway uses the `Dockerfile` in the repo root) |
+| Wait for CI | **On**: Railway deploys a commit only after the GitHub `test` check passed |
+| Healthcheck path | `/health` |
+| Port | Railway gives the app a `PORT` variable; `src/server.js` reads it (3000 is only the local default) |
+| Public domain | `sports-tournament-manager-production.up.railway.app` (Settings → Networking → Generate Domain) |
+| Volume | None: data resets to `data/seed.json` on every deploy or restart |
+
+How a change reaches the live site:
+
+```
+PR approved and merged into main -> CI "test" green -> Railway builds the Dockerfile -> starts the container
+      -> calls /health -> switches the URL to the new container (the old one keeps running until then)
+```
+
+Check after each deploy: open `<url>/health` (should show `{"status":"ok",...}`), then the home page.
+
+### Roll back a bad release
+
+1. **Fastest:** Railway → service → **Deployments** → the last good deployment → **⋮ → Rollback** (or **Redeploy**). The URL serves the old
+   version again in about a minute. Then fix `main`.
+2. **Proper fix:** revert the bad PR on GitHub (**Revert** button on the merged PR), get it approved and merge it. Railway
+   deploys the reverted `main` automatically.
+3. A released image can always be run again: `docker run --rm -p 3000:3000 ghcr.io/martin-milad-98/sports-tournament-manager:v0.3.0`.
+
+### Railway trial limits
+
+- The trial is **30 days or $5 of usage, whichever comes first**, counted from when the account was created. When it ends the
+  service stops. Martin checks the "days or $ left" counter on the dashboard before every review.
+- No volume, so every deploy starts from `seed.json` (4 test teams, no fixtures). Do not merge to `main` right before a demo
+  once you have entered demo data: the redeploy resets it.
 
 ## Run with Docker on your laptop
 
@@ -21,14 +67,15 @@ Open http://localhost:3000 and http://localhost:3000/health (should show `{"stat
 ## How a release works
 
 ```
-merge PRs into main  ->  git tag v0.2.0  ->  git push origin v0.2.0
+merge PRs into main  ->  git tag v1.0.0  ->  git push origin v1.0.0
       -> GitHub Actions "Deploy": lint, coverage gate, BDD            (job: test)
       -> builds the Docker image                                      (job: publish)
       -> starts it and calls /health; if it does not answer, nothing is published
       -> pushes ghcr.io/<owner>/sports-tournament-manager:v0.2.0 and :latest
 ```
 
-- Only **version tags** (`v*`) release. Normal merges to `main` do not.
+- Only **version tags** (`v*`) publish a release image. Normal merges to `main` update the Railway live demo only.
+- Before tagging, `package.json` gets the same version number (Sprint 4: `1.0.0` for the `v1.0.0` tag).
 - The image name is lowercase on purpose: GHCR rejects capital letters.
 - No secrets are needed. The workflow uses the `GITHUB_TOKEN` that GitHub creates for every run.
 - Each green **Deploy** run = one deployment. Use them for the DORA table (`docs/project/dora.md`).
@@ -45,7 +92,7 @@ docker run --rm -p 3000:3000 ghcr.io/martin-milad-98/sports-tournament-manager:v
 GitHub repo → **Packages** (right side of the main page) → `sports-tournament-manager` → **Package settings** →
 **Change visibility** → **Public**. Skip this if it already says Public.
 
-## Live demo on Back4app (temporary link)
+## Backup demo on Back4app (temporary link)
 
 The Back4app app `sports-tournament-manager` is already created: source = this GitHub repo, branch `main`,
 build = Dockerfile, port `3000`, health check `/health`, plan **Free**, auto deploy **off**.
@@ -63,7 +110,7 @@ Do not click "Get a permanent URL" (paid).
 
 ## Known limits
 
-- **The live link is temporary** (60 minutes). Never write "the site is live" in a report unless the link was open that day.
+- **The Back4app link is temporary** (60 minutes). The Railway URL is fixed, but it lives only as long as the Railway trial.
   The permanent proof of a release is the green Deploy run and the image under **Packages**.
 - The disk is **not persistent**: `data/db.json` is rebuilt from `data/seed.json` after every restart or deploy.
   That is fine for a demo with test data. Do not keep real tournament data on the live site.
