@@ -43,6 +43,7 @@ automatic round-robin fixtures, result entry and a live standings table.
 | E3 Match Results | MVP |
 | E4 Live Standings | MVP |
 | E5 Stretch Features | Stretch (below the MVP line) |
+| E6 Feedback fixes | Sprint 4, from user feedback (US-19 to US-21) |
 
 ## 6. Backlog (in priority order)
 
@@ -159,7 +160,7 @@ As a spectator, I want to filter matches by played and upcoming so that I can fi
 
 ### E5 - Stretch Features (below the MVP line)
 
-**US-16 Organiser login**
+**US-16 Organiser login** (dropped in Sprint 4: no capacity in a two-day sprint)
 As an organiser, I want to log in so that only I can generate fixtures and enter results.
 - Generating fixtures and entering results require a logged-in organiser.
 - Spectators can still view everything without logging in.
@@ -179,9 +180,33 @@ As an organiser, I want a knock-out stage after the group stage so that the tour
 
 ---
 
+### E6 - Sprint 4: fixes from user feedback
+
+These stories come from the user-feedback sessions of Mon 7 Dec 2026 (`docs/project/user-feedback.md`).
+
+**US-19 Make correcting a result easy to find** (SPORT-35, from users 1 and 3)
+As an organiser, I want the correction of a result to be easy to find and clearly confirmed so that I know the standings are right.
+- Given a played match, when I look at the Organiser page, then I see a clearly visible "Edit result" button on it.
+- Given I save a correction, when it is saved, then a confirmation stays visible for at least 5 seconds.
+- Given a match whose result was corrected, when I view the Organiser page, then the match shows a "Corrected" label.
+
+**US-20 Enter scores easily on a phone** (SPORT-36, from user 2)
+As an organiser using a phone, I want to enter scores without zooming or scrolling sideways so that I can update results at the pitch.
+- Given a phone-size screen, when I open the Organiser page, then each match fits the screen without sideways scrolling.
+- Given a phone-size screen, when I enter a score, then the score inputs and the Save button are large enough to tap easily (at least 44 px).
+
+**US-21 Filter fixtures by team** (SPORT-33, from user 3)
+As a spectator, I want to choose a team and see only its matches so that I can follow my team quickly.
+- Given the Fixtures page, when I choose a team, then only that team's matches are shown.
+- Given a team is chosen, when I switch between All, Upcoming and Played, then the team filter still applies.
+- Given a team is chosen, when I choose "All teams", then every match is shown again.
+
+---
+
 ## 7. MVP line
 Stories **US-01 to US-15** are the MVP, covering the four required epics (E1 to E4).
 Stories **US-16 to US-18** are stretch and are only started if the MVP is finished.
+Stories **US-19 to US-21** (Sprint 4) improve the MVP after user feedback.
 
 ## 8. Notes for the Product Owner
 - Priority order above is a draft for the PO to confirm or change.
