@@ -4,7 +4,7 @@
 
 **Sprint goal:** Finish the MVP: organisers can correct a wrong result, the standings use the official points and every tie-break rule (goal difference, goals scored, head-to-head), and spectators can filter played and upcoming matches. Release `v0.3.0` and get feedback from 3 real users.
 
-**Capacity / forecast:** 16 points (velocity 15 in Sprint 1 and 15 in Sprint 2). US-14 (5 points) is the main risk, so it goes to Martin, who knows the standings and test setup best.
+**Capacity / forecast:** 16 points (velocity 13 in Sprint 1, all its planned points, and 15 in Sprint 2). US-14 (5 points) is the main risk, so it goes to Martin, who knows the standings and test setup best.
 
 **Team:** Nour stays Product Owner and Andrew stays Scrum Master. Martin, Kiro and Omar are developers (Martin also does CI/CD).
 

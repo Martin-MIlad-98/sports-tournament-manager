@@ -32,6 +32,8 @@ The PO decides which findings become stories. At least 2 must be delivered in Sp
 
 | Finding | From user(s) | Decision (story / not now / not a problem) | Jira key | Sprint | Delivered? |
 |---|---|---|---|---|---|
-| Edit button is hard to find, and the "corrected" message is easy to miss | 1, 3 | Story | SPORT-35 (US-19) | Sprint 4 | |
-| Entering scores on the phone is hard | 2 | Story | SPORT-36 (US-20) | Sprint 4 | |
-| Filter the fixtures by team | 3 | Story | SPORT-33 (US-21) | Sprint 4 | |
+| Edit button is hard to find, and the "corrected" message is easy to miss | 1, 3 | Story | SPORT-35 (US-19) | Sprint 4 | Yes: "Edit result" button, confirmation shown for 8 seconds, "Corrected" label (PR #49) |
+| Entering scores on the phone is hard | 2 | Story | SPORT-36 (US-20) | Sprint 4 | Yes: phone layout with 48 px inputs and buttons, no sideways scrolling at 375 px (PR #50) |
+| Filter the fixtures by team | 3 | Story | SPORT-33 (US-21) | Sprint 4 | Yes: team dropdown on the Fixtures page, kept when switching All / Upcoming / Played (PR #48) |
+
+**Result:** 3 of 3 findings were delivered in Sprint 4 and accepted by the PO on the Railway URL on Wed 9 Dec 2026.

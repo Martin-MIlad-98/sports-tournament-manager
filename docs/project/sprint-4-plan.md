@@ -5,7 +5,7 @@
 **Sprint goal:** Fix the top user-feedback findings, move the live demo to a fixed Railway URL, and release v1.0.
 
 **Capacity / forecast:** 6 points. The sprint has only two days, so the team takes the three small stories that came out of the
-user feedback (2 points each) plus the release work. Velocity was 15, 15 and 16 points in Sprints 1 to 3.
+user feedback (2 points each) plus the release work. Velocity was 13, 15 and 16 points in Sprints 1 to 3.
 
 **Team:** Nour stays Product Owner and Andrew stays Scrum Master (team decision, no rotation). Martin, Kiro and Omar are
 developers (Martin also does CI/CD). US-16 (organiser login) is dropped.
