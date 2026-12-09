@@ -1,0 +1,35 @@
+/* US-20 Enter scores easily on a phone (Nour). Only the Organiser page loads this file.
+   On a narrow screen each match becomes a small card: team names on one line, the score form below,
+   and every input and button is at least 48 px tall so it is easy to tap. Nothing is wider than the screen. */
+@media (max-width: 600px) {
+  main { padding: 1.25rem 0.75rem 3rem; }
+  .page-title { font-size: 1.4rem; }
+
+  #generate-btn { width: 100%; min-height: 48px; font-size: 1rem; }
+
+  .round { padding: 1rem 0.85rem; }
+  .round h2 { flex-direction: column; gap: 0.2rem; }
+
+  .match {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.9rem 0;
+  }
+  .match .home, .match .away { overflow-wrap: anywhere; }
+  .match .action { grid-column: 1 / -1; justify-self: stretch; }
+
+  .result-form { width: 100%; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
+  .result-form input {
+    width: 4.5rem;
+    min-height: 48px;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .result-form .btn,
+  .played-actions .btn {
+    min-height: 48px;
+    min-width: 96px;
+    font-size: 1rem;
+  }
+  .played-actions { width: 100%; justify-content: center; }
+}
