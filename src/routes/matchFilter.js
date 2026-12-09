@@ -1,7 +1,7 @@
-// US-15 View upcoming and past matches (spectator view, no login).
-// GET /api/fixtures/view?show=all|upcoming|played
+// US-15 View upcoming and past matches + US-21 Filter fixtures by team (spectator view, no login).
+// GET /api/fixtures/view?show=all|upcoming|played&team=<team id>
 import { groupByRound } from '../logic/fixtures.js';
-import { parseView, filterRounds } from '../logic/matchFilter.js';
+import { parseView, filterRounds, parseTeam, filterByTeam } from '../logic/matchFilter.js';
 
 export default function registerMatchFilterRoutes(app, { store }) {
   app.get('/api/fixtures/view', async (req, res) => {
@@ -9,8 +9,15 @@ export default function registerMatchFilterRoutes(app, { store }) {
     if (!parsed.ok) {
       return res.status(400).json({ error: parsed.error });
     }
+    const team = parseTeam(req.query.team);
+    if (!team.ok) {
+      return res.status(400).json({ error: team.error });
+    }
     const db = await store.read();
     const nameOf = new Map(db.teams.map((t) => [t.id, t.name]));
+    if (team.teamId !== null && !nameOf.has(team.teamId)) {
+      return res.status(404).json({ error: 'Team not found.' });
+    }
     const rounds = groupByRound(db.matches, db.teams).map(({ round, matches, resting }) => ({
       round,
       resting: resting.map((id) => nameOf.get(id)),
@@ -23,6 +30,13 @@ export default function registerMatchFilterRoutes(app, { store }) {
         status: m.status,
       })),
     }));
-    return res.json({ show: parsed.view, generated: db.matches.length > 0, rounds: filterRounds(rounds, parsed.view) });
+    // US-21: the team filter first, then the All / Upcoming / Played filter on top of it.
+    const forTeam = filterByTeam(rounds, team.teamId === null ? null : nameOf.get(team.teamId));
+    return res.json({
+      show: parsed.view,
+      team: team.teamId,
+      generated: db.matches.length > 0,
+      rounds: filterRounds(forTeam, parsed.view),
+    });
   });
 }

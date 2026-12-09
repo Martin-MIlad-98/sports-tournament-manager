@@ -22,3 +22,10 @@
 .filter-tabs button:hover { color: var(--pitch-2); }
 .filter-tabs button[aria-pressed='true'] { background: var(--pitch-2); color: #fff; }
 .match.upcoming .vs { color: var(--muted); }
+
+/* US-21 Filter fixtures by team */
+.filter-bar { display: flex; gap: 0.75rem 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.filter-bar .filter-tabs { margin-bottom: 0; }
+.team-filter { display: inline-flex; gap: 0.5rem; align-items: center; margin: 0; font-weight: 600; color: var(--muted); }
+.team-filter select { font: inherit; padding: 0.45rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); min-width: 11rem; }
+.team-filter select:focus { outline: 2px solid var(--pitch-2); outline-offset: 1px; }

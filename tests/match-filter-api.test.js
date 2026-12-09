@@ -71,3 +71,35 @@ test('an unknown show value returns 400', async () => {
   assert.equal(res.status, 400);
   assert.equal(res.body.error, 'Show must be all, upcoming or played.');
 });
+
+// US-21 Filter fixtures by team
+const ids = (res) => res.body.rounds.flatMap((r) => r.matches.map((m) => m.id));
+
+test('team=<id> returns only that team\'s matches', async () => {
+  const res = await get('/api/fixtures/view?team=1');
+  assert.equal(res.status, 200);
+  assert.equal(res.body.team, 1);
+  assert.deepEqual(ids(res), [1, 2]);
+});
+
+test('the team filter still applies with show=played and show=upcoming', async () => {
+  assert.deepEqual(ids(await get('/api/fixtures/view?show=played&team=3')), []);
+  assert.deepEqual(ids(await get('/api/fixtures/view?show=upcoming&team=3')), [2, 3]);
+  assert.deepEqual(ids(await get('/api/fixtures/view?show=played&team=2')), [1]);
+});
+
+test('an empty team or team=all shows every match again', async () => {
+  assert.deepEqual(ids(await get('/api/fixtures/view?team=')), [1, 2, 3]);
+  const res = await get('/api/fixtures/view?team=all');
+  assert.equal(res.body.team, null);
+  assert.deepEqual(ids(res), [1, 2, 3]);
+});
+
+test('an unknown team returns 404 and a bad team value returns 400', async () => {
+  let res = await get('/api/fixtures/view?team=99');
+  assert.equal(res.status, 404);
+  assert.equal(res.body.error, 'Team not found.');
+  res = await get('/api/fixtures/view?team=abc');
+  assert.equal(res.status, 400);
+  assert.equal(res.body.error, 'Team must be a team id.');
+});

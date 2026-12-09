@@ -1,7 +1,7 @@
 // US-15 View upcoming and past matches
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseView, filterRounds } from '../src/logic/matchFilter.js';
+import { parseView, filterRounds, parseTeam, filterByTeam } from '../src/logic/matchFilter.js';
 
 const rounds = [
   {
@@ -63,4 +63,51 @@ test('does not change the rounds it receives', () => {
   filterRounds(rounds, 'upcoming');
   assert.equal(rounds[0].matches.length, 2);
   assert.equal(rounds[0].matches[1].homeGoals, null);
+});
+
+// US-21 Filter fixtures by team
+// Examples table: [what the page sends, the team id used (null = all teams)]
+const teamInputs = [
+  [undefined, null],
+  ['', null],
+  ['all', null],
+  [' All ', null],
+  ['3', 3],
+  [' 12 ', 12],
+];
+
+for (const [input, expected] of teamInputs) {
+  test(`parseTeam(${JSON.stringify(input)}) gives ${expected}`, () => {
+    assert.deepEqual(parseTeam(input), { ok: true, teamId: expected });
+  });
+}
+
+// Examples table: values that are not a team id
+for (const input of ['abc', '0', '-1', '1.5', '2x']) {
+  test(`parseTeam(${JSON.stringify(input)}) is refused with a clear message`, () => {
+    assert.deepEqual(parseTeam(input), { ok: false, error: 'Team must be a team id.' });
+  });
+}
+
+test('a team keeps only its own home and away matches', () => {
+  const result = filterByTeam(rounds, 'Charlie');
+  assert.deepEqual(result.flatMap((r) => r.matches.map((m) => m.id)), [2, 3]);
+});
+
+test('rounds where the team does not play are dropped', () => {
+  assert.deepEqual(filterByTeam(rounds, 'Bravo').map((r) => r.round), [1]);
+});
+
+test('no team (null) returns every round unchanged', () => {
+  assert.deepEqual(filterByTeam(rounds, null), rounds);
+});
+
+test('the team filter and the played filter work together', () => {
+  const result = filterRounds(filterByTeam(rounds, 'Alpha'), 'played');
+  assert.deepEqual(result.flatMap((r) => r.matches.map((m) => m.id)), [1]);
+});
+
+test('the team filter and the upcoming filter work together', () => {
+  const result = filterRounds(filterByTeam(rounds, 'Alpha'), 'upcoming');
+  assert.deepEqual(result.flatMap((r) => r.matches.map((m) => m.id)), [3]);
 });

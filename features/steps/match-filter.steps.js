@@ -77,3 +77,38 @@ Then('the filter is refused with the message {string}', function (message) {
   assert.equal(this.matchFilter.last.status, 400);
   assert.equal(this.matchFilter.last.body.error, message);
 });
+
+// US-21 Filter fixtures by team (Omar). Uses the same tournament and helpers as US-15.
+async function teamIdOf(ctx, name) {
+  const teams = await call(ctx, 'GET', '/api/teams');
+  const team = teams.body.find((t) => t.name === name);
+  assert.ok(team, `no team called ${name}`);
+  return team.id;
+}
+
+When('the spectator shows the {string} matches of {string}', async function (show, team) {
+  const ctx = this.matchFilter;
+  ctx.show = show;
+  ctx.last = await call(ctx, 'GET', `/api/fixtures/view?show=${show}&team=${await teamIdOf(ctx, team)}`);
+});
+
+When('the spectator chooses {string}', async function (allTeams) {
+  assert.equal(allTeams, 'All teams');
+  const ctx = this.matchFilter;
+  ctx.last = await call(ctx, 'GET', `/api/fixtures/view?show=${ctx.show ?? 'all'}&team=`);
+});
+
+When('the spectator asks for the matches of team id {int}', async function (teamId) {
+  this.matchFilter.last = await call(this.matchFilter, 'GET', `/api/fixtures/view?team=${teamId}`);
+});
+
+Then('every match shown involves {string}', function (team) {
+  for (const m of shownMatches(this.matchFilter)) {
+    assert.ok(m.homeTeam === team || m.awayTeam === team, `${m.homeTeam} v ${m.awayTeam} does not involve ${team}`);
+  }
+});
+
+Then('the team filter is refused with status {int} and the message {string}', function (status, message) {
+  assert.equal(this.matchFilter.last.status, status);
+  assert.equal(this.matchFilter.last.body.error, message);
+});
