@@ -84,7 +84,7 @@ Median of the 8 lead times: (19 h 07 min + 22 h 20 min) ÷ 2 = **20 h 44 min**.
 
 | Tag | Date | Result | Notes |
 |---|---|---|---|
-| `v1.0.0` | Wed 9 Dec | **Success** | Sprint 4 release, commit `8426e1f` (merge of PR #52). Deploy run #5, 39 s (test 10 s, publish 23 s), finished about 16:22 UTC, 18:22 Cairo. |
+| `v1.0.0` | Wed 9 Dec | **Success** | Sprint 4 release, commit `8426e1f` (merge of PR #52). Deploy run 5, 39 s (test 10 s, publish 23 s), finished about 16:22 UTC, 18:22 Cairo. |
 
 - Railway deploys of `main` in Sprint 4: 9 (PR #45 twice, once more to apply the new settings, then #46 to #52) (Railway → service → Deployments). Failed Railway deploys: 0. Wait for CI is on and the health check is `/health`.
 - Sprint 4 merged pull requests and lead times (first commit → finish of the `v1.0.0` Deploy run):
