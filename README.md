@@ -3,6 +3,8 @@
 
 Agile Software Engineering (SET 312) - Group 2 Team Project
 
+**Live demo:** https://sports-tournament-manager-production.up.railway.app/ · **Release:** `v1.0.0` (Wed 9 Dec 2026)
+
 ## Product vision
 For faculty tournament organisers, team captains and spectators, the Sports
 Tournament Manager replaces paper fixtures and disputed standings with
@@ -51,8 +53,8 @@ Open http://localhost:3000. The first start creates `data/db.json` from `data/se
 | `/teams.html` | Team Captain | Register a team |
 | `/players.html` | Team Captain | Add, edit or remove players |
 | `/teams-overview.html` | Organiser | Check all teams and their players |
-| `/organiser.html` | Organiser | Generate fixtures, enter results, correct a wrong result |
-| `/fixtures.html` | Spectator | Fixtures grouped by round, with progress per round and an All / Upcoming / Played filter |
+| `/organiser.html` | Organiser | Generate fixtures, enter results, correct a wrong result ("Edit result", "Corrected" label); works on a phone |
+| `/fixtures.html` | Spectator | Fixtures grouped by round, with progress per round, an All / Upcoming / Played filter and a team filter |
 | `/standings.html` | Spectator | Live standings table with every tie-break rule |
 
 ## API
@@ -66,14 +68,14 @@ Open http://localhost:3000. The first start creates `data/db.json` from `data/se
 | POST | `/api/teams/:teamId/players` `{ name, shirtNumber }` | US-02 |
 | PUT | `/api/players/:id` `{ name, shirtNumber }` | US-03 |
 | DELETE | `/api/players/:id` | US-03 |
-| GET | `/api/fixtures` | US-05 |
+| GET | `/api/fixtures` (each match has `corrected`) | US-05, US-19 |
 | POST | `/api/fixtures/generate` `{ confirm }` | US-05, US-06 |
 | GET | `/api/fixtures/rounds` | US-07 |
-| GET | `/api/fixtures/view?show=all\|upcoming\|played` | US-15 |
+| GET | `/api/fixtures/view?show=all\|upcoming\|played&team=<id>` | US-15, US-21 |
 | PUT | `/api/matches/:id/result` `{ homeGoals, awayGoals }` | US-08, US-09 |
 | PUT | `/api/matches/:id/correction` `{ homeGoals, awayGoals }` | US-10 |
 | GET | `/api/standings` | US-11 to US-14 |
-| GET | `/health` | Docker / Back4app health check |
+| GET | `/health` | Docker / Railway health check |
 
 Errors are JSON: `{ "error": "message" }` with status 400 (invalid input), 404 (not found) or 409 (conflict).
 
@@ -113,16 +115,22 @@ docker build -t sports-tournament-manager .
 docker run --rm -p 3000:3000 sports-tournament-manager
 ```
 
-When a version tag (`v*`) is pushed, GitHub Actions tests the app, builds the Docker image, checks `/health` and publishes the image to GitHub Container Registry (GHCR). A temporary live demo of the same image runs on Back4app (the link lasts 60 minutes). See [docs/project/deploy.md](docs/project/deploy.md).
+When a version tag (`v*`) is pushed, GitHub Actions tests the app, builds the Docker image, checks `/health` and publishes the image to GitHub Container Registry (GHCR).
+The live demo runs on **Railway** at https://sports-tournament-manager-production.up.railway.app/ and redeploys automatically from `main` after CI is green (data resets to the seed data on each deploy). Back4app is the backup. See [docs/project/deploy.md](docs/project/deploy.md).
 
 ## Sprint status
 
 - Sprint 1 (walking skeleton): US-01 register a team, US-05 generate fixtures, US-08 enter a result, US-11 standings table. **Done.**
+  Plan: [docs/project/sprint-1-plan.md](docs/project/sprint-1-plan.md) · Review: [docs/project/sprint-1-review-retro.md](docs/project/sprint-1-review-retro.md)
 - Sprint 2: US-02 add players, US-03 edit or remove a player, US-04 view registered teams, US-06 block invalid fixture generation,
   US-07 fixtures by round, US-09 validate results, plus Gherkin scenarios, coverage gate, Docker and deploy.
-  Plan: [docs/project/sprint-2-plan.md](docs/project/sprint-2-plan.md) · DORA metrics: [docs/project/dora.md](docs/project/dora.md) **Done.**
+  Plan: [docs/project/sprint-2-plan.md](docs/project/sprint-2-plan.md) · Review and retro: [docs/project/sprint-2-review-retro.md](docs/project/sprint-2-review-retro.md) · DORA metrics: [docs/project/dora.md](docs/project/dora.md) **Done.**
 - Sprint 3 (done): US-10 correct a result, US-12 points, US-13 and US-14 tie-breaks, US-15 upcoming / played filter, release `v0.3.0` (7 Dec 2026).
-  Plan: [docs/project/sprint-3-plan.md](docs/project/sprint-3-plan.md) · Feedback: [docs/project/user-feedback.md](docs/project/user-feedback.md) · AI log: [docs/ai-log.md](docs/ai-log.md)
+  Plan: [docs/project/sprint-3-plan.md](docs/project/sprint-3-plan.md) · Feedback: [docs/project/user-feedback.md](docs/project/user-feedback.md) · Review and retro: [docs/project/sprint-3-review-retro.md](docs/project/sprint-3-review-retro.md) · AI log: [docs/ai-log.md](docs/ai-log.md)
+- Sprint 4 (done): fixes from user feedback: US-19 easy result correction, US-20 scores on a phone, US-21 filter fixtures by team;
+  live demo moved to Railway; release **`v1.0.0`** (9 Dec 2026). US-16 login was dropped.
+  Plan: [docs/project/sprint-4-plan.md](docs/project/sprint-4-plan.md) · Review and retro: [docs/project/sprint-4-review-retro.md](docs/project/sprint-4-review-retro.md)
+  · Stand-ups: [docs/project/standups.md](docs/project/standups.md) · Definition of Done: [docs/project/definition-of-done.md](docs/project/definition-of-done.md)
 
 ## Contributors
 - Martin Milad
@@ -133,4 +141,5 @@ When a version tag (`v*`) is pushed, GitHub Actions tests the app, builds the Do
 
 ## Links
 - [Jira board (SPORT)](https://andrewsela7.atlassian.net/jira/software/projects/SPORT/boards/1/backlog)
+- [Live demo (Railway)](https://sports-tournament-manager-production.up.railway.app/)
 - [Deploy guide](docs/project/deploy.md)
