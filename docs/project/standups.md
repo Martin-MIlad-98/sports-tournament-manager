@@ -4,11 +4,13 @@ At least 3 short check-ins per week (in person, WhatsApp or Discord). The Scrum 
 
 ## Sprint 1
 
+Note: no Sprint 1 stand-up log was kept during the sprint. The rows below are written afterwards from the GitHub records (merged PRs) and list only what the records show; blockers were not recorded.
+
 | Date | Where | Who spoke | Blockers | Action |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
-| | | | | |
+| Wed 25 Nov | GitHub | Martin | Not recorded | Project skeleton and CI merged (PR #15, SPORT-28); everyone branches from `main` |
+| Fri 27 Nov | GitHub | Kiro, Martin | Not recorded | US-05 fixtures merged (PR #16, SPORT-14), then US-08 enter a result (PR #17, SPORT-17), in the planned merge order |
+| Wed 2 Dec | GitHub | Andrew, Nour, Martin | Not recorded | US-01 register a team (PR #21, SPORT-10), US-11 standings (PR #20, SPORT-20) and the Sprint 1 docs (PR #22) merged |
 
 ## Sprint 2
 
@@ -16,9 +18,9 @@ Each person answers: what I finished, what I do next, what blocks me.
 
 | Date | Where | Who spoke | Blockers | Action |
 |---|---|---|---|---|
-| Wed 2 Dec | | Martin, Andrew, Kiro, Nour, Omar | None | |
-| Thu 3 Dec (morning) | | Martin, Andrew, Kiro, Nour, Omar | Render needs a credit card | Martin moves the deploy to Hugging Face Spaces |
-| Thu 3 Dec (evening) | | Martin, Andrew, Kiro, Nour, Omar | Hugging Face paused our Space (free quota); waiting on SPORT-12 and SPORT-15 | Martin published the image to GHCR (v0.1.2, green) and uses Back4app for a temporary demo; then reviews SPORT-15 and tags v0.2.0 |
+| Wed 2 Dec | Not recorded | Martin, Andrew, Kiro, Nour, Omar | None | Not recorded |
+| Thu 3 Dec (morning) | Not recorded | Martin, Andrew, Kiro, Nour, Omar | Render needs a credit card | Martin moves the deploy to Hugging Face Spaces |
+| Thu 3 Dec (evening) | Not recorded | Martin, Andrew, Kiro, Nour, Omar | Hugging Face paused our Space (free quota); waiting on SPORT-12 and SPORT-15 | Martin published the image to GHCR (v0.1.2, green) and uses Back4app for a temporary demo; then reviews SPORT-15 and tags v0.2.0 |
 
 ### Updates per person
 
@@ -40,7 +42,9 @@ Each person answers: what I finished, what I do next, what blocks me.
 
 **Kiro**
 
-No individual stand-up was submitted before the sprint was closed.
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 (SPORT-15, received after the sprint was closed) | Completed SPORT-15 (US-06 Block invalid fixture generation): tests and a `checkGeneration()` rule; the API now requires confirmation before replacing fixtures and blocks regeneration after a result is entered; confirmation dialog and disabled regeneration on the Organiser page; fixed the round-list rendering with `flatMap`; added the US-06 Gherkin scenarios. All 118 automated tests passed, ESLint reported no errors; pushed to the feature branch. | Verify the Organiser page rendering fix in the running application; complete the PR review and merge; run the Gherkin scenarios if SPORT-29 is available in `main`. | No major coding blockers. Organiser fix still to be verified and PR process to be completed. |
 
 **Nour**
 
@@ -119,7 +123,7 @@ Martin's own stand-up for Mon 7 Dec, as he sent it. The two rows before it come 
 Each person answers: what I finished, what I do next, what blocks me. Sprint 4 has only two days (Tue 8 and Wed 9 Dec),
 so there are two stand-ups. Times are Cairo time.
 
-Note: the per-person rows below are drafted from the Sprint 4 plan (what each person took on and the order of work). They are not yet in each person's own words; anyone can correct their rows in the final Sprint 4 docs PR.
+Note: the per-person rows below were drafted from the Sprint 4 plan on the day. Martin, Nour and Omar confirmed their rows (Martin and Omar added what they finished on Wednesday). Kiro's rows were not confirmed.
 
 | Date | Where | Who spoke | Blockers | Action |
 |---|---|---|---|---|
@@ -133,7 +137,7 @@ Note: the per-person rows below are drafted from the Sprint 4 plan (what each pe
 | Stand-up | Done | Next | Blockers |
 |---|---|---|---|
 | 1 (Tue 8 Dec) | Sprint 3 released (`v0.3.0`), feedback sessions recorded. | Set up the Railway live demo from `main` and update `deploy.md`. | None |
-| 2 (Wed 9 Dec) | Railway project created from the repo (Dockerfile build, `/health`, fixed domain, Wait for CI). | Review Omar's US-21, then bump the version and tag `v1.0.0` after all stories are merged. | None |
+| 2 (Wed 9 Dec) | Railway project created from the repo (Dockerfile build, `/health`, fixed domain, Wait for CI). Released `v1.0.0` (PR #52, tag on `8426e1f`, Deploy green). UI polish PR #51 (SPORT-39). | Review Omar's US-21, then bump the version and tag `v1.0.0` after all stories are merged. | None |
 
 **Andrew**
 
@@ -161,4 +165,4 @@ Note: the per-person rows below are drafted from the Sprint 4 plan (what each pe
 | Stand-up | Done | Next | Blockers |
 |---|---|---|---|
 | 1 (Tue 8 Dec) | Took US-21 (user 3: filter by team). | Build US-21 in my own Fixtures files. | None |
-| 2 (Wed 9 Dec) | Planned the `team` value for `GET /api/fixtures/view`. | Open the US-21 PR; review Martin's Railway PR. | None |
+| 2 (Wed 9 Dec) | Planned the `team` value for `GET /api/fixtures/view`. US-21 Filter fixtures by team merged (PR #48, SPORT-33). Reviewed and approved the Railway PR #47. | Open the US-21 PR; review Martin's Railway PR. | None |
