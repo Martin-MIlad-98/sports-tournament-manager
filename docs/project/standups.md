@@ -113,3 +113,52 @@ Martin's own stand-up for Mon 7 Dec, as he sent it. The two rows before it come 
 | 1 (Sun 6 Dec, night) | Opened PR #40 (SPORT-24, US-15 upcoming and past matches). | Get the review. | Waiting for review |
 | 2 (Mon 7 Dec) | PR #40 approved by Andrew and merged at 14:02. | Optional Sprint 4 story: team filter. | None |
 | 3 (Mon 7 Dec, from Omar) | SPORT-24 (US-15 upcoming / played filter): wrote the tests first, then the filter rule, the `GET /api/fixtures/view` API, the All / Upcoming / Played tabs and the Gherkin. 6 commits; `npm test` (173) and `npm run bdd` (34) pass; branch pushed. | Open the PR for Andrew's review, merge after approval and move SPORT-24 to Done in Jira; then try Kiro's Edit button on the Organiser page (SPORT-19). | None |
+
+## Sprint 4
+
+Each person answers: what I finished, what I do next, what blocks me. Sprint 4 has only two days (Tue 8 and Wed 9 Dec),
+so there are two stand-ups. Times are Cairo time.
+
+Note: the per-person rows below are drafted from the Sprint 4 plan (what each person took on and the order of work). They are not yet in each person's own words; anyone can correct their rows in the final Sprint 4 docs PR.
+
+| Date | Where | Who spoke | Blockers | Action |
+|---|---|---|---|---|
+| Tue 8 Dec | Team chat (Sprint Planning) | Martin, Andrew, Kiro, Nour, Omar | Only two days before the evaluation | Sprint goal, owners and the one-owner-per-file split agreed; Jira stories SPORT-33, SPORT-35 to SPORT-38 created |
+| Wed 9 Dec, 12:00 | Team chat | Martin, Andrew, Kiro, Nour, Omar | Nour's US-20 waits for Kiro's US-19 merge | Sprint 4 started in Jira; Railway set up; Kiro and Omar open their PRs first |
+
+### Updates per person
+
+**Martin**
+
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 (Tue 8 Dec) | Sprint 3 released (`v0.3.0`), feedback sessions recorded. | Set up the Railway live demo from `main` and update `deploy.md`. | None |
+| 2 (Wed 9 Dec) | Railway project created from the repo (Dockerfile build, `/health`, fixed domain, Wait for CI). | Review Omar's US-21, then bump the version and tag `v1.0.0` after all stories are merged. | None |
+
+**Andrew**
+
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 (Tue 8 Dec) | Sprint 3 docs merged (PR #43); created the Sprint 4 stories in Jira. | Write the Sprint 4 plan and add US-19 to US-21 to `stories.md`. | None |
+| 2 (Wed 9 Dec) | Sprint 4 plan and stories ready for review; Sprint 4 started in Jira with its goal. | Review Martin's release PR; write the review, retro and DORA after the release. | Waiting for the `v1.0.0` Deploy run for the DORA numbers |
+
+**Nour**
+
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 (Tue 8 Dec) | Turned the 3 feedback findings into US-19, US-20 and US-21 with acceptance criteria. | Build US-20 (phone layout of the Organiser page). | None |
+| 2 (Wed 9 Dec) | Planned the phone styles in a new file, `organiser-mobile.css`. | Review Kiro's US-19, then open the US-20 PR; accept the stories on the Railway URL. | Waiting for Kiro's US-19 merge (the `<link>` line) |
+
+**Kiro**
+
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 (Tue 8 Dec) | Took US-19 (users 1 and 3: Edit option hard to find, confirmation too fast). | Build US-19 in my own Organiser files and `correction.js`. | None |
+| 2 (Wed 9 Dec) | Planned the "Corrected" field and the 8-second confirmation. | Open the US-19 PR; review Nour's US-20. | None |
+
+**Omar**
+
+| Stand-up | Done | Next | Blockers |
+|---|---|---|---|
+| 1 (Tue 8 Dec) | Took US-21 (user 3: filter by team). | Build US-21 in my own Fixtures files. | None |
+| 2 (Wed 9 Dec) | Planned the `team` value for `GET /api/fixtures/view`. | Open the US-21 PR; review Martin's Railway PR. | None |
