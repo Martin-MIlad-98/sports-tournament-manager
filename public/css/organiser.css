@@ -1,5 +1,12 @@
 /* Organiser page. US-10 adds the Edit button and the correction form. Shared styles stay in style.css. */
-.played-actions { display: inline-flex; gap: 0.5rem; align-items: center; }
+.played-actions { display: inline-flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
 .btn.ghost { background: transparent; color: var(--pitch-2); border: 1px solid var(--line); }
 .btn.ghost:hover { background: #eef3ef; }
 .correction-form input { border-color: var(--accent); }
+
+/* US-19 Make correcting a result easy to find */
+.btn.edit-btn { background: var(--accent); color: #2b2100; }
+.btn.edit-btn:hover { background: #ffc629; }
+.badge.corrected { background: #fff6dc; color: #8a6400; }
+.match-extra:empty { display: none; }
+.correction-done { margin: 0.25rem 0 0.75rem; font-weight: 600; }
