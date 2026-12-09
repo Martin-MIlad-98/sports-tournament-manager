@@ -77,3 +77,11 @@ test('an unknown match returns 404 and a bad score returns 400', async () => {
   assert.equal(res.status, 400);
   assert.equal(res.body.error, 'Home goals cannot be negative.');
 });
+
+// US-19: the fixture list tells the Organiser page which matches were corrected.
+test('the fixture list marks a corrected match and no other match', async () => {
+  const res = await call('GET', '/api/fixtures');
+  const matches = res.body.rounds.flatMap((r) => r.matches);
+  assert.equal(matches.find((m) => m.id === 1).corrected, true);
+  assert.equal(matches.find((m) => m.id === 2).corrected, false);
+});

@@ -50,3 +50,21 @@ for (const [match, home, away, status, message] of refused) {
     assert.equal(result.error, message);
   });
 }
+
+// US-19 Make correcting a result easy to find: a corrected match is marked, so the page can label it.
+test('a corrected match is marked as corrected', () => {
+  const { match } = applyCorrection(played, 1, 1);
+  assert.equal(match.corrected, true);
+});
+
+test('a match corrected twice stays marked as corrected', () => {
+  const first = applyCorrection(played, 1, 1).match;
+  const second = applyCorrection(first, 0, 1).match;
+  assert.equal(second.corrected, true);
+  assert.deepEqual([second.homeGoals, second.awayGoals], [0, 1]);
+});
+
+test('a refused correction does not mark the match', () => {
+  applyCorrection(played, 2, 1);
+  assert.equal(played.corrected, undefined);
+});
